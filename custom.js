@@ -588,6 +588,221 @@
   }
 
   /* ------------------------------------------------------------
+     5c. The Turning Sheet — interactive specimen deck
+     ------------------------------------------------------------ */
+  var PT_NAMES = ['封面', '整页重载', '软路由', '视图过渡', '卷尾'];
+  var ptKeyBound = false;
+  var ptReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initPageDeck() {
+    var landing = document.querySelector('.pt-landing');
+    if (!landing) return;
+    var deck = landing.querySelector('[data-pt-deck]');
+    if (!deck) return;
+
+    /* pointer parallax for hero art (bind once per landing) */
+    var wrap = landing.querySelector('.pt-hero-wrap');
+    if (wrap && !wrap.dataset.ptParallax) {
+      wrap.dataset.ptParallax = '1';
+      var art = wrap.querySelector('.pt-hero-art');
+      var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (art && fine && !ptReduced) {
+        var frame = 0;
+        var lastEvt = null;
+        var applyParallax = function () {
+          frame = 0;
+          if (!lastEvt) return;
+          var r = art.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var mx = Math.max(-1, Math.min(1, ((lastEvt.clientX - r.left) / r.width - 0.5) * 2));
+          var my = Math.max(-1, Math.min(1, ((lastEvt.clientY - r.top) / r.height - 0.5) * 2));
+          art.style.setProperty('--pt-mx', mx.toFixed(3));
+          art.style.setProperty('--pt-my', my.toFixed(3));
+        };
+        wrap.addEventListener('pointermove', function (e) {
+          lastEvt = e;
+          if (!frame) frame = window.requestAnimationFrame(applyParallax);
+        }, { passive: true });
+        wrap.addEventListener('pointerleave', function () {
+          lastEvt = null;
+          art.style.setProperty('--pt-mx', '0');
+          art.style.setProperty('--pt-my', '0');
+        }, { passive: true });
+      }
+    }
+
+    if (deck.dataset.ptDeck === '1') return;
+    deck.dataset.ptDeck = '1';
+
+    var sheets = Array.prototype.slice.call(deck.querySelectorAll('.pt-sheet'));
+    var n = sheets.length;
+    if (!n) return;
+    var book = deck.parentNode;
+    var countEl = book ? book.querySelector('[data-pt-count]') : null;
+    var prevBtn = book ? book.querySelector('[data-pt-prev]') : null;
+    var nextBtn = book ? book.querySelector('[data-pt-next]') : null;
+    var cur = 0;
+    var zTimer = 0;
+
+    function applyZ(anim) {
+      for (var i = 0; i < n; i++) {
+        if (sheets[i] === anim) {
+          sheets[i].style.zIndex = '60';
+        } else if (i < cur) {
+          sheets[i].style.zIndex = String(5 + i);
+        } else {
+          sheets[i].style.zIndex = String(30 - i);
+        }
+      }
+    }
+
+    function apply(anim) {
+      for (var i = 0; i < n; i++) {
+        var active = i === cur;
+        sheets[i].classList.toggle('is-turned', i < cur);
+        sheets[i].classList.toggle('is-current', active);
+        sheets[i].setAttribute('aria-hidden', active ? 'false' : 'true');
+        if ('inert' in sheets[i]) sheets[i].inert = !active;
+      }
+      applyZ(anim || null);
+      if (countEl) {
+        countEl.textContent = pad(cur + 1, 2) + ' / ' + pad(n, 2) + ' · ' + (PT_NAMES[cur] || '');
+      }
+      if (prevBtn) prevBtn.disabled = cur === 0;
+      if (nextBtn) nextBtn.textContent = cur >= n - 1 ? '重读一遍' : '下一页';
+    }
+
+    function settle() {
+      window.clearTimeout(zTimer);
+      zTimer = window.setTimeout(function () {
+        applyZ(null);
+      }, 1080);
+    }
+
+    function moveTo(target) {
+      target = Math.max(0, Math.min(n - 1, target));
+      if (target === cur) return;
+      var anim = target > cur ? sheets[target - 1] : sheets[target];
+      cur = target;
+      apply(anim);
+      settle();
+    }
+
+    function reset() {
+      if (cur === 0) return;
+      cur = 0;
+      apply(null);
+      settle();
+    }
+
+    function next() {
+      if (cur >= n - 1) {
+        reset();
+      } else {
+        moveTo(cur + 1);
+      }
+    }
+
+    function prev() {
+      if (cur > 0) moveTo(cur - 1);
+    }
+
+    /* Buttons */
+    Array.prototype.forEach.call(landing.querySelectorAll('[data-pt-next]'), function (btn) {
+      btn.addEventListener('click', next);
+    });
+    Array.prototype.forEach.call(landing.querySelectorAll('[data-pt-prev]'), function (btn) {
+      btn.addEventListener('click', prev);
+    });
+    Array.prototype.forEach.call(landing.querySelectorAll('[data-pt-restart]'), function (btn) {
+      btn.addEventListener('click', reset);
+    });
+
+    /* Corners — drag to turn */
+    Array.prototype.forEach.call(deck.querySelectorAll('[data-pt-corner]'), function (corner) {
+      var idx = sheets.indexOf(corner.closest('.pt-sheet'));
+      if (idx < 0) return;
+      var dragging = false;
+      var startX = 0;
+      var width = 1;
+      var progress = 0;
+      var pid = null;
+
+      function onMove(e) {
+        if (!dragging) return;
+        var dx = e.clientX - startX;
+        progress = Math.max(0, Math.min(1, -dx / (width * 0.55)));
+        var sheet = sheets[idx];
+        sheet.style.transition = 'none';
+        sheet.style.transform = 'rotateY(' + (-118 * progress).toFixed(2) + 'deg)';
+      }
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        var sheet = sheets[idx];
+        corner.removeEventListener('pointermove', onMove);
+        corner.removeEventListener('pointerup', endDrag);
+        corner.removeEventListener('pointercancel', endDrag);
+        try { corner.releasePointerCapture(pid); } catch (err) {}
+        var angle = (-118 * progress).toFixed(2);
+        if (progress > 0.26 && idx === cur) {
+          sheet.style.transition = '';
+          sheet.style.transform = 'rotateY(' + angle + 'deg)';
+          window.requestAnimationFrame(function () {
+            sheet.style.transform = '';
+            moveTo(idx + 1);
+          });
+        } else {
+          sheet.style.transition = '';
+          sheet.style.transform = 'rotateY(' + angle + 'deg)';
+          window.requestAnimationFrame(function () {
+            sheet.style.transform = '';
+          });
+          settle();
+        }
+        progress = 0;
+      }
+
+      corner.addEventListener('pointerdown', function (e) {
+        if (idx !== cur) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        e.preventDefault();
+        dragging = true;
+        progress = 0;
+        startX = e.clientX;
+        pid = e.pointerId;
+        width = deck.clientWidth || 1;
+        sheets[idx].style.zIndex = '60';
+        try { corner.setPointerCapture(pid); } catch (err) {}
+        corner.addEventListener('pointermove', onMove);
+        corner.addEventListener('pointerup', endDrag);
+        corner.addEventListener('pointercancel', endDrag);
+      });
+    });
+
+    deck.__ptApi = { next: next, prev: prev, reset: reset, index: function () { return cur; } };
+
+    if (!ptKeyBound) {
+      ptKeyBound = true;
+      window.addEventListener('keydown', function (e) {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var d = document.querySelector('.pt-landing [data-pt-deck]');
+        if (!d || !d.__ptApi) return;
+        var r = d.getBoundingClientRect();
+        if (!r.width || r.bottom < 0 || r.top > window.innerHeight) return;
+        if (e.key === 'ArrowRight') d.__ptApi.next();
+        else d.__ptApi.prev();
+      });
+    }
+
+    apply(null);
+  }
+
+  /* ------------------------------------------------------------
      6. Boot & SPA navigation
      ------------------------------------------------------------ */
   function refreshTables() {
@@ -601,6 +816,7 @@
   function initLab() {
     initLabBench();
     initLabCal();
+    initPageDeck();
     initTables();
     initReveal();
     updateEdge();
