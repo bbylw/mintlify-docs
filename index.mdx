@@ -1,20 +1,195 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "换页手感实验室"
+description: "现代文档框架深度对比与选型指南（2026）"
+mode: "custom"
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+<div className="lab-landing">
+  <div className="lab-edge" aria-hidden="true">
+    <div className="lab-edge-rail"><i></i></div>
+    <span className="lab-edge-val">000</span>
+  </div>
 
-<Check>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Check>
+  <div className="lab-ticker">
+    <span><i></i>The Page-Turn Lab · 换页手感实验室</span>
+    <span>7 frameworks · 3 mechanisms · 6 readings · 2026</span>
+    <span>版本核对截至 2026.12.23</span>
+  </div>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+  <section className="lab-hero">
+    <div className="lab-hero-main">
+      <div className="lab-kicker">
+        <b>2026 选型实验</b>
+        <span>Modern Docs Framework Field Guide</span>
+      </div>
+      <h1 className="lab-h1">
+        同样部署在 GitHub Pages，<br />
+        为什么翻页的<span className="lab-ink-accent">手感</span><br />
+        差这么多？
+      </h1>
+      <p className="lab-hero-sub">The feel of a page turn is decided in the browser, not by the host.</p>
+      <p className="lab-lede">七款现代文档框架，全都静态托管在同一处；有的翻页像换了一张纸，有的像从未离开过。差异不在服务器，而在<strong>浏览器拿到文件之后做了什么</strong>——这里把三种换页机制做成可以亲手摸的样本，再决定你的选型。</p>
+      <div className="lab-actions">
+        <a className="lab-btn" href="#bench">先摸一下手感</a>
+        <a className="lab-btn lab-btn--ghost" href="/guide/recommendation">直接看结论</a>
+      </div>
+    </div>
+
+    <div className="lab-hero-aside">
+      <div className="lab-tag">
+        <div className="lab-tag-head">
+          <b>Specimen Tag</b>
+          <span>No. 2026</span>
+        </div>
+        <div className="lab-tag-row">
+          <span className="lab-tag-k">实验对象</span>
+          <span className="lab-tag-v">7 款文档框架</span>
+        </div>
+        <div className="lab-tag-row">
+          <span className="lab-tag-k">换页机制</span>
+          <span className="lab-tag-v">3 种</span>
+        </div>
+        <div className="lab-tag-row">
+          <span className="lab-tag-k">核心读数</span>
+          <span className="lab-tag-v">6 项</span>
+        </div>
+        <div className="lab-tag-row">
+          <span className="lab-tag-k">检查日期</span>
+          <span className="lab-tag-v"><span className="lab-latin">2026.12.23</span></span>
+        </div>
+        <div className="lab-tag-foot">
+          <span>LAB NOTE — 02</span>
+          <span>THE PAGE-TURN LAB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div className="lab-ruler" aria-hidden="true"></div>
+
+  <section className="lab-section" id="bench">
+    <div className="lab-section-head">
+      <div>
+        <div className="lab-fig"><b>Fig. 01</b><i></i><span>Bench / 试验台</span></div>
+        <h2 className="lab-h2">三台样本机，同一份文档。</h2>
+      </div>
+      <p className="lab-sec-sub">全都放在 GitHub Pages 上，翻页手感却完全不同。切换页面时，留意每台底部的 <strong>STATE</strong> 读数：侧栏是展开还是被收起，滚动位置还在不在。</p>
+    </div>
+    <div className="lab-bench" data-lab-bench><p className="lab-bench-foot">三台样本机需要启用 JavaScript 才能操作：A 纯静态 MPA / B 静态导出 SPA / C 增强型静态过渡。</p></div>
+  </section>
+
+  <section className="lab-section" id="specimens">
+    <div className="lab-section-head">
+      <div>
+        <div className="lab-fig"><b>Fig. 02</b><i></i><span>Index / 样本索引</span></div>
+        <h2 className="lab-h2">七份样本，七种翻页的手感。</h2>
+      </div>
+      <p className="lab-sec-sub">从最值得押注的新星，到最省心的托管平台。每一份都给出技术栈、手感签名与一句判词；把光标停在任一行，手感签名会重放一次。</p>
+    </div>
+
+    <div className="lab-index">
+      <div className="lab-row-head" aria-hidden="true">
+        <span>No.</span>
+        <span>样本 Sample</span>
+        <span>技术栈 Stack</span>
+        <span>手感签名 Signature</span>
+        <span>成熟度 Maturity</span>
+      </div>
+      <a className="lab-row" href="/frameworks/cloudflare-nimbus"><span className="lab-row-no">01</span><span className="lab-row-name-wrap"><span className="lab-row-name">Cloudflare Nimbus</span><span className="lab-row-verdict">最值得押注的新星</span></span><span className="lab-cell lab-cell-stack" data-label="技术栈">Astro（开源）<span className="lab-mono">MIT · Pre-1.0</span></span><span className="lab-cell lab-cell-sig sig-fade" data-label="手感签名"><span className="lab-sig-track"><i></i></span><span className="lab-sig-text">View Transitions · 淡入上浮 180ms / 4px</span></span><span className="lab-cell lab-cell-mat" data-label="成熟度">0.21.x · 2026·12</span></a>
+      <a className="lab-row" href="/frameworks/fumadocs"><span className="lab-row-no">02</span><span className="lab-row-name-wrap"><span className="lab-row-name">Fumadocs</span><span className="lab-row-verdict">现代颜值与丝滑体验标杆</span></span><span className="lab-cell lab-cell-stack" data-label="技术栈">React / Next.js<span className="lab-mono">开源 · v17</span></span><span className="lab-cell lab-cell-sig sig-snap" data-label="手感签名"><span className="lab-sig-track"><i></i></span><span className="lab-sig-text">React SPA 软路由 · 瞬切保态</span></span><span className="lab-cell lab-cell-mat" data-label="成熟度">17.0.4 · 2026·12</span></a>
+      <a className="lab-row" href="/frameworks/blume"><span className="lab-row-no">03</span><span className="lab-row-name-wrap"><span className="lab-row-name">Blume</span><span className="lab-row-verdict">极简 AI 原生代表</span></span><span className="lab-cell lab-cell-stack" data-label="技术栈">Astro + Vite<span className="lab-mono">开源 · MIT</span></span><span className="lab-cell lab-cell-sig sig-cut" data-label="手感签名"><span className="lab-sig-track"><i></i></span><span className="lab-sig-text">零框架 JS · 纯静态 MPA</span></span><span className="lab-cell lab-cell-mat" data-label="成熟度">2.3.2 · 2026·12</span></a>
+      <a className="lab-row" href="/frameworks/astro-starlight"><span className="lab-row-no">04</span><span className="lab-row-name-wrap"><span className="lab-row-name">Astro Starlight</span><span className="lab-row-verdict">稳健的 Astro 一体化方案</span></span><span className="lab-cell lab-cell-stack" data-label="技术栈">Astro<span className="lab-mono">官方 · 0.43 系列</span></span><span className="lab-cell lab-cell-sig sig-soft" data-label="手感签名"><span className="lab-sig-track"><i></i></span><span className="lab-sig-text">纯静态 MPA · 可选 View Transitions</span></span><span className="lab-cell lab-cell-mat" data-label="成熟度">0.43.4 · 2026·12</span></a>
+      <a className="lab-row" href="/frameworks/vitepress"><span className="lab-row-no">05</span><span className="lab-row-name-wrap"><span className="lab-row-name">VitePress</span><span className="lab-row-verdict">个人轻量综合最优解</span></span><span className="lab-cell lab-cell-stack" data-label="技术栈">Vue 3 + Vite<span className="lab-mono">开源 · 1.x 稳定 / 2.0 alpha</span></span><span className="lab-cell lab-cell-sig sig-snap" data-label="手感签名"><span className="lab-sig-track"><i></i></span><span className="lab-sig-text">Vue SPA 软路由 · 轻快保态</span></span><span className="lab-cell lab-cell-mat" data-label="成熟度">1.6.4 稳定 · 2026·12</span></a>
+      <a className="lab-row" href="/frameworks/docusaurus"><span className="lab-row-no">06</span><span className="lab-row-name-wrap"><span className="lab-row-name">Docusaurus</span><span className="lab-row-verdict">老牌企业级多版本标杆</span></span><span className="lab-cell lab-cell-stack" data-label="技术栈">React（Meta）<span className="lab-mono">开源 · 3.10 稳定 / v4 预备</span></span><span className="lab-cell lab-cell-sig sig-snap" data-label="手感签名"><span className="lab-sig-track"><i></i></span><span className="lab-sig-text">React SPA 软路由 · 瞬切保态</span></span><span className="lab-cell lab-cell-mat" data-label="成熟度">3.10.2 稳定 · 2026·12</span></a>
+      <a className="lab-row" href="/frameworks/mintlify"><span className="lab-row-no">07</span><span className="lab-row-name-wrap"><span className="lab-row-name">Mintlify</span><span className="lab-row-verdict">专注文档的商业托管平台</span></span><span className="lab-cell lab-cell-stack" data-label="技术栈">Markdown / MDX<span className="lab-mono">SaaS 托管</span></span><span className="lab-cell lab-cell-sig sig-fade-slow" data-label="手感签名"><span className="lab-sig-track"><i></i></span><span className="lab-sig-text">托管运行 · 原生无刷新切换</span></span><span className="lab-cell lab-cell-mat" data-label="成熟度">V2 · 2026·12</span></a>
+    </div>
+  </section>
+
+  <section className="lab-section" id="readings">
+    <div className="lab-section-head">
+      <div>
+        <div className="lab-fig"><b>Fig. 03</b><i></i><span>Readings / 读数卡</span></div>
+        <h2 className="lab-h2">只记可查的数字，<br />不打虚构的分数。</h2>
+      </div>
+      <p className="lab-sec-sub">这里没有加权总分。几组能查到出处的数字，足够说明 2026 年底这七款框架各自站在哪里、文档的读者又正在变成谁。</p>
+    </div>
+
+    <div className="lab-readings lab-reveal">
+      <div className="lab-reading">
+        <div className="lab-reading-num">180<small>ms</small></div>
+        <div className="lab-reading-k">静态过渡淡入</div>
+        <div className="lab-reading-src">Nimbus 0.21.x · 2026-12</div>
+      </div>
+      <div className="lab-reading">
+        <div className="lab-reading-num">4<small>px</small></div>
+        <div className="lab-reading-k">翻页上浮位移</div>
+        <div className="lab-reading-src">同上 · View Transitions</div>
+      </div>
+      <div className="lab-reading">
+        <div className="lab-reading-num">3<small>种</small></div>
+        <div className="lab-reading-k">换页机制</div>
+        <div className="lab-reading-src">MPA / SPA / 增强型过渡</div>
+      </div>
+      <div className="lab-reading">
+        <div className="lab-reading-num">7<small>款</small></div>
+        <div className="lab-reading-k">参评框架 · 6 项读数</div>
+        <div className="lab-reading-src">Astro / React / Vue / 托管</div>
+      </div>
+      <div className="lab-reading">
+        <div className="lab-reading-num">80<small>%+</small></div>
+        <div className="lab-reading-k">AI Agent 占文档流量</div>
+        <div className="lab-reading-src">Mintlify 公布 · 2026-12</div>
+      </div>
+    </div>
+    <p className="lab-readings-foot">读数说明：所有数字只来自原文与各框架官方发布说明，不换算、不加权、不造评分。版本与日期核对截至 2026-12-23。</p>
+  </section>
+
+  <section className="lab-section" id="calibrate">
+    <div className="lab-section-head">
+      <div>
+        <div className="lab-fig"><b>Fig. 04</b><i></i><span>Calibration / 选型校准</span></div>
+        <h2 className="lab-h2">三个问题，校准你的选型。</h2>
+      </div>
+      <p className="lab-sec-sub">答案没有对错，只有先后。三问之后，你会得到一张结论签——以及通往对应样本档案的直达入口。</p>
+    </div>
+    <div className="lab-cal lab-reveal" data-lab-cal><div className="lab-cal-empty"><span className="lab-mono">Awaiting answers</span><span className="lab-latin">Three questions, one specimen.</span><p>回答三个问题，得到属于你的框架结论签。</p></div></div>
+  </section>
+
+  <section className="lab-closing" id="closing">
+    <p className="lab-quote">你选的不是一套模板，<br />而是每一次翻页时，<br />浏览器替你做的决定。</p>
+    <p className="lab-quote-cite">换页手感实验室 · 卷尾</p>
+    <div className="lab-closing-cta">
+      <div>
+        <h3>读完整份实验记录，再把 7 份样本档案逐一看完。</h3>
+        <p>4 篇选型指南 + 7 篇框架档案 · 每篇档案的版本与动态均核对至 2026 年 12 月。</p>
+      </div>
+      <div className="lab-actions">
+        <a className="lab-btn" href="/guide/overview">阅读完整实验记录</a>
+        <a className="lab-btn lab-btn--ghost" href="/frameworks/cloudflare-nimbus">从样本 01 看起</a>
+      </div>
+    </div>
+  </section>
+
+  <div className="lab-colophon">
+    <div>
+      <b>换页手感实验室 · The Page-Turn Lab</b>
+      {"一份关于现代文档框架的选型实验：7 款框架 × 3 种换页机制 × 6 项核心读数。内容依据《现代文档框架深度对比与选型指南》，动态与版本核对截至 2026-12-23。"}
+    </div>
+    <div>
+      <b>字体</b>
+      {"标题 Noto Serif SC · 拉丁斜体 Instrument Serif"}
+      <br />
+      {"正文 Noto Sans SC · 数据 JetBrains Mono"}
+    </div>
+    <div>
+      <b>版式</b>
+      {"暖纸 #F4EFE4 / 墨黑 #161310 / 朱砂 #B8402A"}
+      <br />
+      {"暗色「墨夜」#12110F · 细线栅格与刻度尺"}
+    </div>
+    <div>
+      <b>链接</b>
+      <a href="https://github.com/bbylw/mintlify-docs">GitHub</a>
+    </div>
+  </div>
+</div>
