@@ -1,55 +1,35 @@
-# Mintlify Starter Kit
+# The Page-Turn Lab
 
-Use the starter kit to get your docs deployed and ready to customize.
+Source for an interactive field guide on modern documentation frameworks (2026): **7 frameworks × 3 page-transition mechanisms × 6 readings**, built with Mintlify on the Sequoia v2 theme.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## What is in this repository
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+- **`index.mdx`** — custom landing page (`mode: custom`) with the Page-Turn Lab experiment: a three-machine page-transition bench (MPA / statically exported SPA / enhanced static transitions), a seven-specimen index, a readings strip and a three-question calibration flow. The bench and calibration are rendered and driven by plain JavaScript in `custom.js`.
+- **`guide/`** — four selection-guide records: orientation, comparison table, page-transition mechanisms, and final recommendations.
+- **`frameworks/`** — one profile per framework: Cloudflare Nimbus, Fumadocs, Blume, Astro Starlight, VitePress, Docusaurus and Mintlify. Each profile includes recent updates, highlights, pros & cons, a six-dimension summary and primary source links (checked through 2026-12-23).
+- **`docs.json`** — Mintlify navigation, theme, colour, typography and contextual options.
+- **`style.css`** — the visual system: warm paper `#F4EFE4`, ink `#161310`, vermilion `#B8402A`, dark `#12110F`; Noto Serif SC headings, Instrument Serif italic display, Noto Sans SC body, JetBrains Mono data labels.
+- **`custom.js`** — deferred webfont loading, scroll reveal, the right-edge progress needle, and the interactive bench and calibration flow; follows Mintlify client-side navigation via `mintlify:navigate`.
+- **`logo/`**, **`favicon.svg`** — custom wordmark and seal mark.
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+## Local preview
 
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
+Requires the Mintlify CLI and Node.js.
 
 ```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the guides for [Claude Code](https://www.mintlify.com/docs/guides/claude-code), [Codex](https://www.mintlify.com/docs/guides/codex), [Cursor](https://www.mintlify.com/docs/guides/cursor), and [Devin Desktop](https://www.mintlify.com/docs/guides/devin-desktop) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
 npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
+Open `http://localhost:3000`.
 
-## Publishing changes
+## Content conventions
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+- Facts, version numbers and dates are verified against official blogs, release notes, npm and project sites. The current snapshot is dated **2026-12-23**; re-check links and versions before publishing newer claims.
+- No synthetic scores or weighted rankings: only sourced numbers (for example `180ms`, `4px`, `80%+`) and direct links.
+- Page copy is written in Chinese; code identifiers and product names stay in their original form.
+- Inline HTML blocks in MDX must keep raw text on a single line, otherwise MDX wraps it in nested `<p>` elements and breaks hydration. Use `<div>` rather than `<aside>` / `<footer>` for custom containers.
 
-## Need help?
+## License
 
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+MIT — see [LICENSE](./LICENSE).
