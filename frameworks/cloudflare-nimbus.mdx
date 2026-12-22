@@ -1,0 +1,72 @@
+---
+title: "Cloudflare Nimbus"
+sidebarTitle: "01 Cloudflare Nimbus"
+description: "最值得押注的新星：Docs for humans and agents, built on Astro（MIT）。"
+---
+
+<div className="lab-record"><b>Specimen 01 / 07</b><span>最值得押注的新星 · Astro（MIT）</span><span className="lab-record-r">动态核对至 2026-12-23</span></div>
+
+<p className="lab-lead">Docs for humans and agents, built on Astro。2026 年最值得押注的新星：保留 Astro 的轻量，同时把 SPA 级换页手感与 AI 原生能力做成默认项。</p>
+
+## 最新动态
+
+- **2026-12-21 · `@cloudflare/nimbus-docs` 0.21.1**：补丁让 `ApiExample` 直接以页面自身的代码块展示请求与响应；超过 20 行时默认显示前 10 行，可就地展开。`ApiFields` 等组件也能展示另一个 Nimbus 站点发布的操作。
+- **2026-12-18 · 0.21.0**：新增 `api-example` / `api-fields` / `api-operations` 三个 API 组件，按坐标展示接口请求响应、字段与操作，可用 `nimbus-docs add` 安装；未知坐标会直接让构建失败；在 Markdown 中降级为代码块、表格与链接。同时，新建 Cloudflare 站点改用本地 Cloudflare CLI（`cf`）构建部署，要求 Node 24.22.0+ 的 24.x 版本。
+- **2026-09-09 · Cloudflare Style Guide 更新**：官方「Our site」页面确认 Cloudflare 文档站使用 Nimbus，已在生产环境运行，并保留了对旧版 Starlight 迁移内容的兼容映射。
+- **2026 年初 · Cloudflare 收购 Astro 团队**：Nimbus 作为「亲儿子」文档框架，与底层引擎同屋演进，并在 Cloudflare 大规模真实站点上 Dogfooding。
+- **0.21.x 系列**：补齐 SPA 换页 180ms 淡入过渡 + 4px 上浮微动效；本地预览支持 `Ctrl+Shift+E` 直接改字并写回 `.md/.mdx` 的 Review Mode；修复 `bun` / `npm` 新项目的 `astro check` 兼容问题。
+
+## 核心亮点
+
+- **源码归属模式（类似 shadcn）**：脚手架把布局、组件、样式直接拷进你的项目目录，极其适合配合 Claude Code 等 AI 工具直接二次定制。
+- **单项目兼顾落地页**：任意页面配置 `mode: custom`，即可脱离侧边栏外壳，自由撰写营销落地页。
+- **AI 生态大而全**：默认输出每页纯 `.md`、`Copy page Markdown`、`llms.txt` / `llms-full.txt`、`/.well-known/ard.json`，并支持可选 WebMCP 搜索与远程 MCP Server。
+- **纯静态友好**：通过 `--deploy other` 即可剥离 Cloudflare 专属配置，无缝部署到 GitHub Pages。
+- **换页手感**：视图过渡（SPA 级淡入上浮 + 状态保留），在 Astro 的轻量底座上补齐连续感。
+
+## 优势与劣势
+
+<div className="lab-vgrid">
+  <div className="lab-vcol lab-vcol--good">
+    <h3>优势 · Pros</h3>
+    <ul>
+      <li>背靠 Cloudflare，有大规模真实站点 Dogfooding 与同屋演进的底层引擎。</li>
+      <li>兼顾 Astro 的轻量、AI 原生能力与 SPA 级换页过渡。</li>
+      <li>源码归属模式让 AI 工具可以直接改组件，定制摩擦小。</li>
+      <li>单个项目即可同时完成落地页与文档。</li>
+    </ul>
+  </div>
+  <div className="lab-vcol">
+    <h3>劣势 · Cons</h3>
+    <ul>
+      <li>目前仍处于 Pre-1.0 阶段，小版本可能存在破坏性更新，建议锁版本。</li>
+      <li>要求 Node.js 22.23.4+；新的 Cloudflare 站点流程要求 Node 24.22.0+ 的 24.x。</li>
+      <li>随着企业级功能增加，体量会逐渐变重。</li>
+    </ul>
+  </div>
+</div>
+
+## 六维速览
+
+| 维度 | 读数 |
+| :--- | :--- |
+| 定位 | Docs for humans and agents, built on Astro（MIT） |
+| 底层技术栈 / 形态 | Astro（开源） |
+| 换页手感与架构 | 视图过渡（SPA 级淡入上浮 + 状态保留） |
+| 落地页 + 文档一体化 | 原生支持（`mode: custom`） |
+| AI 原生能力 | 极强（`.md` / `llms.txt` / MCP / WebMCP） |
+| 维护与成熟度 | Pre-1.0（迭代极快，CF 自用） |
+
+## 来源与延伸
+
+- [官方网站](https://nimbus-docs.com/)
+- [GitHub](https://github.com/cloudflare/nimbus)
+- [Releases](https://github.com/cloudflare/nimbus/releases)
+- [npm：@cloudflare/nimbus-docs](https://www.npmjs.com/package/@cloudflare/nimbus-docs)
+
+<div className="lab-sources"><b>版本与日期核对</b>0.21.1（2026-12-21）、0.21.0（2026-12-18）、Cloudflare Style Guide 更新（2026-09-09）等条目均核对自官方发布页与官方站点，核对截至 2026-12-23。</div>
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/frameworks/fumadocs"><span className="k">Next Specimen · 02</span><span className="t">Fumadocs</span><span className="d">现代颜值与丝滑体验标杆：Fumadocs 17 迁移到 Base UI，代码高亮改用 Highlights。</span></a>
+  <a className="lab-nextcard" href="/guide/recommendation"><span className="k">Record 03 · Verdict</span><span className="t">回到最终选型建议</span><span className="d">把 Nimbus 放回 7 条结论里，对照你真正愿意接受的代价。</span></a>
+</div>

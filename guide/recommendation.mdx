@@ -1,0 +1,38 @@
+---
+title: "结论：最终选型建议"
+sidebarTitle: "03 最终选型建议"
+description: "没有全能冠军，只有和你当下约束最匹配的样本。7 条结论，对应 7 种优先级。"
+---
+
+<div className="lab-record"><b>Record 03</b><span>Verdict · 最终选型建议</span><span className="lab-record-r">依据 2026-12 最新动态</span></div>
+
+<p className="lab-lead">走到这里，你大概已经知道自己更在意什么了。下面 7 条结论，把优先级直接翻译成样本，也写明了每条路要接受的代价。</p>
+
+## 7 条选型结论
+
+| 如果你的优先级是 | 结论 | 需要接受的前提 |
+| :--- | :--- | :--- |
+| 追求「Astro 生态 + AI 原生 + 单项目落地页 + 未来潜力」 | **[Cloudflare Nimbus](/frameworks/cloudflare-nimbus)** | 注意锁版本；适合愿意尝鲜、常用 AI 改代码的用户 |
+| 追求「极致现代暗黑颜值 + 最精致微交互 + 原生 AI 体验」 | **[Fumadocs](/frameworks/fumadocs)** | 不介意 Next.js / React 的工程体量 |
+| 追求「最轻巧 + 同样丝滑 + 个人项目零心智负担」 | **[VitePress](/frameworks/vitepress)** | 默认设计偏清爽克制，AI 能力需插件补齐 |
+| 已有独立落地页，想用极简方式在 Monorepo 里拆分纯静态文档 | **[Blume](/frameworks/blume)** | 参考 T3 Code 架构；默认 MPA 手感不如 SPA 派 |
+| 需要长期维护多版本文档（v1 / v2 / v3）的大型团队项目 | **[Docusaurus](/frameworks/docusaurus)** | 默认 UI 偏上一代，工程模板与配置偏重 |
+| 想要 Astro 的极简稳定，且不想承担 Nimbus Pre-1.0 升级变动 | **[Astro Starlight](/frameworks/astro-starlight)** | AI 文档能力需要插件或脚本自行补齐 |
+| 不想自己折腾部署和运维，愿意挂在 `docs.` 子域名直接用成熟平台 | **[Mintlify](/frameworks/mintlify)** | 并非完全自由的自建方案，深度定制受限，高阶功能需付费 |
+
+## 结论之外的三条提醒
+
+- **升级节奏要提前算进去**：Nimbus 仍处 Pre-1.0，小版本可能有破坏性更新；Starlight 0.43 跟随 Astro 调整 `scopedStyleStrategy`，升级前要检查自定义样式；Docusaurus 3.10 已是 v3 最后一个版本，v4 尚未正式发布但 canary 已可用。
+- **丝滑是用体量换来的**：Fumadocs 与 Docusaurus 的 SPA 手感来自 React；Fumadocs 的 Next.js 首屏需要更多 JS 水合，Docusaurus 的模板与配置更重。VitePress 把同样的软路由手感做轻了，Blume 则干脆默认零客户端框架 JS。
+- **AI 原生不是每家的默认项**：Nimbus、Fumadocs、Blume、Mintlify 开箱即带纯 `.md`、`llms.txt` 或 MCP；VitePress、Starlight、Docusaurus 需要插件或脚本补齐。
+
+## 还在犹豫？
+
+回到[实验室首页](/#calibrate)做一次三问校准：要不要自己管部署、要不要长期多版本、最后最在意哪件事。三问结束会生成一张结论签，并直接指向对应的样本档案。
+
+> 选型不是选最强的，而是选你愿意在半年后继续维护的。
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/frameworks/cloudflare-nimbus"><span className="k">Specimen 01 · 07</span><span className="t">从样本 01 看起</span><span className="d">Cloudflare Nimbus：0.21.1 的最新变化、核心亮点、优势与劣势，逐项核对。</span></a>
+  <a className="lab-nextcard" href="/guide/overview"><span className="k">Back to Start</span><span className="t">回到导读</span><span className="d">重新看一遍文档站的两位读者，以及这份记录的阅读路径。</span></a>
+</div>

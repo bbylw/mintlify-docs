@@ -1,0 +1,72 @@
+---
+title: "Fumadocs"
+sidebarTitle: "02 Fumadocs"
+description: "现代颜值与丝滑体验标杆：React / Next.js 生态下设计感最强、微交互最精致的现代文档框架。"
+---
+
+<div className="lab-record"><b>Specimen 02 / 07</b><span>现代颜值与丝滑体验标杆 · React / Next.js</span><span className="lab-record-r">动态核对至 2026-12-23</span></div>
+
+<p className="lab-lead">React / Next.js 生态下设计感最强、微交互最精致的现代文档框架。即使静态导出到 GitHub Pages，也能给出 SPA 级的连续阅读手感。</p>
+
+## 最新动态
+
+- **2026-12-22 · 17.0.4**：`fumadocs-ui` / `fumadocs-core` 最新 npm 版本；`fumadocs-openapi` 同日更新至 13.0.2。
+- **2026-12-11 · Fumadocs 17 发布**：Fumadocs UI 默认迁到 **Base UI**（Radix 版本移到 `@fumadocs/radix-ui`）；代码高亮从 Shiki 换为 **Highlights**，构建更快、客户端包更小，不再默认安装 Shiki；移除 v16 的废弃 API。
+- **2026-12-10 · 构建性能**：MDX 代码 token 直接编译进 HTML，官方提到 300 页站点构建约省 45% 时间。
+- **2026-12-06 · Fumadocs MDX 16**：collections in your app、runtime validation、默认惰性内容，且不再使用 esbuild。
+- **2026-09-20 · OpenAPI v12**：引入 headless API pages 与可安装 UI，接口文档可以按需拼装。
+
+## 核心亮点
+
+- **丝滑的 React SPA 体验**：通过静默预加载（Prefetch）+ 客户端软路由，实现「只替换正文、外壳不销毁、侧边栏滚动位置与状态完美保留」。
+- **微交互打磨极致**：目录高亮滑动指示条、折叠菜单阻尼动画、全局搜索弹窗、跨页面记忆包管理器标签（`pnpm` / `bun`）等开箱即用。
+- **AI 友好**：原生提供暗色极简质感、`Copy as Markdown` 与 `llms.txt` 支持。
+- **落地页完全自由**：能在一个 Next.js 项目里同时写出任意风格的落地页和文档，无需分包部署。
+
+## 优势与劣势
+
+<div className="lab-vgrid">
+  <div className="lab-vcol lab-vcol--good">
+    <h3>优势 · Pros</h3>
+    <ul>
+      <li>视觉审美和连续阅读手感目前属于第一梯队。</li>
+      <li>原生 AI 能力与开箱即用的微交互细节。</li>
+      <li>落地页与文档一体化，项目内完全自由。</li>
+      <li>17 之后默认迁移到 Base UI 与 Highlights，构建和客户端包进一步减负。</li>
+    </ul>
+  </div>
+  <div className="lab-vcol">
+    <h3>劣势 · Cons</h3>
+    <ul>
+      <li>绑定 React / Next.js 生态，选型自由度受框架约束。</li>
+      <li>首屏需要下载较多 JS 进行水合（Hydration）。</li>
+      <li>整体工程包袱比 Astro / VitePress 更重。</li>
+    </ul>
+  </div>
+</div>
+
+## 六维速览
+
+| 维度 | 读数 |
+| :--- | :--- |
+| 定位 | React / Next.js 生态下设计感最强、微交互最精致的现代文档框架 |
+| 底层技术栈 / 形态 | React / Next.js（开源） |
+| 换页手感与架构 | 原生 React SPA 软路由（极丝滑） |
+| 落地页 + 文档一体化 | 原生支持（完全自由） |
+| AI 原生能力 | 极强（Copy MD / `llms.txt` / 搜索） |
+| 维护与成熟度 | 成熟活跃，现代标杆 |
+
+## 来源与延伸
+
+- [官方网站](https://www.fumadocs.dev)
+- [GitHub](https://github.com/fuma-nama/fumadocs)
+- [Fumadocs 17 发布博客](https://www.fumadocs.dev/blog/v17)
+- [OpenAPI v12 博客](https://www.fumadocs.dev/blog/openapi-v12)
+- [npm：fumadocs-ui](https://www.npmjs.com/package/fumadocs-ui)
+
+<div className="lab-sources"><b>版本与日期核对</b>17.0.4（2026-12-22）、Fumadocs 17 博客（2026-12-11）、MDX 16（2026-12-06）、OpenAPI v12（2026-09-20）等条目均核对自官方博客、npm 与项目主页，核对截至 2026-12-23。</div>
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/frameworks/blume"><span className="k">Next Specimen · 03</span><span className="t">Blume</span><span className="d">极简 AI 原生代表：零配置 Astro + Vite 引擎，2.3.0 起自定义页面也有 Markdown 镜像。</span></a>
+  <a className="lab-nextcard" href="/guide/recommendation"><span className="k">Record 03 · Verdict</span><span className="t">回到最终选型建议</span><span class="d">对照 7 条结论，看看 Fumadocs 对应的是哪一种优先级。</span></a>
+</div>

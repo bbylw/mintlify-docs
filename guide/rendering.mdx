@@ -1,0 +1,63 @@
+---
+title: "实验解析：三种换页机制"
+sidebarTitle: "02 三种换页机制"
+description: "GitHub Pages 只负责分发静态文件。决定「丝不丝滑」的，是浏览器拿到文件之后的换页机制。"
+---
+
+<div className="lab-record"><b>Record 02</b><span>Mechanism · 三种换页机制</span><span className="lab-record-r">对应试验台 Fig. 01 A / B / C</span></div>
+
+<p className="lab-lead">同样部署在 GitHub Pages，为什么有的文档翻页像换了一张纸，有的却像从未离开过？答案不在托管平台，而在浏览器拿到文件之后做了什么。</p>
+
+## 机制 A · 纯静态 MPA
+
+每次点击链接，浏览器都会向服务器重新请求一份 HTML，并**整页重新解析与渲染**。偶尔会有微小的闪烁，或展开状态、滚动位置被重置。
+
+- **手感特征**：每翻一页都是一次完整的页面加载，页面之间没有「过渡」。
+- **代表框架**：默认状态的 Blume；未开启 View Transitions 的 Astro Starlight。
+- **占到的便宜**：首屏最轻、最省内存，适合「搜进来查一眼就走」的读者。
+- **付出的代价**：连续翻页时容易被整页重载打断，状态不保留。
+
+## 机制 B · 静态导出 SPA
+
+构建时除了生成 HTML，还会生成轻量的页面数据文件。鼠标悬停或链接进入视口时提前预加载，点击后**只替换中间正文区域**。
+
+- **手感特征**：零延迟瞬切；侧边栏、展开状态与滚动条稳稳留在内存中，外壳不销毁。
+- **代表框架**：Fumadocs、VitePress、Docusaurus。
+- **占到的便宜**：最接近原生应用的连续阅读体验，长文档来回跳转也不丢上下文。
+- **付出的代价**：首屏需要多下载一点 JS 来接管页面。
+
+## 机制 C · 增强型静态过渡
+
+在 Astro 底层开启 `ClientRouter` / View Transitions，并配合 **180ms 淡入上浮**、侧边栏状态持久化与滚动位置恢复。
+
+- **手感特征**：翻页有 180ms 的淡入与 4px 上浮微动效，同时保留侧栏状态与滚动位置。
+- **代表框架**：Cloudflare Nimbus。
+- **占到的便宜**：在保持 Astro 轻量基因的同时，大幅缩小了与 SPA 框架的体验差距。
+- **付出的代价**：依赖 Astro 与浏览器 View Transitions 能力；Nimbus 本身仍处于 Pre-1.0 的快速迭代期。
+
+## 回到试验台对照
+
+在[实验室首页](/#bench)的三台样本机里，这三种机制被压缩成同一份迷你文档。翻页时留意每台底部的 STATE 读数，就能看到差别：
+
+| 样本机 | 机制 | 翻页时观察什么 | 对应框架 |
+| :--- | :--- | :--- | :--- |
+| A | 纯静态 MPA | 侧栏「深入」是否被收起；滚动读数是否回到 000px；页面是否闪一下 | 默认 Blume / 未开过渡的 Starlight |
+| B | 静态导出 SPA | 正文瞬切；侧栏展开状态与滚动位置是否原地保留 | Fumadocs / VitePress / Docusaurus |
+| C | 增强型静态过渡 | 正文 180ms 淡入 + 4px 上浮；侧栏与滚动位置是否保留 | Cloudflare Nimbus |
+
+## 三种机制并排对照
+
+| 维度 | 纯静态 MPA | 静态导出 SPA | 增强型静态过渡 |
+| :--- | :--- | :--- | :--- |
+| 换页动作 | 整页重新解析 HTML 与渲染 | 预加载后只替换正文区域 | 客户端路由 + View Transitions |
+| 动效基准 | 无过渡，可能轻微闪烁 | 瞬切 | 180ms 淡入 + 4px 上浮 |
+| 状态保留 | 容易重置 | 外壳、侧栏状态、滚动位置保留 | 侧栏状态持久化、滚动位置恢复 |
+| 首屏负担 | 最轻、最省内存 | 多下载 JS 接管页面 | 保持 Astro 的轻量基因 |
+| 适合场景 | 搜进来查一眼就走 | 长时间连续阅读 | 轻量与连续感兼得 |
+
+> 机制没有绝对的高下，只有它把成本放在了哪一秒。
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/guide/recommendation"><span className="k">Record 03 · Verdict</span><span className="t">最终选型建议</span><span className="d">机制看完，回到具体选择：按优先级对号入座，7 条结论各自指向一份样本档案。</span></a>
+  <a className="lab-nextcard" href="/frameworks/cloudflare-nimbus"><span className="k">Specimen 01 · Nimbus</span><span className="t">看一份完整档案</span><span className="d">从 Cloudflare Nimbus 开始：0.21.1 的 API 组件、View Transitions 与 AI 原生生态。</span></a>
+</div>

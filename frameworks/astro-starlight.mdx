@@ -1,0 +1,71 @@
+---
+title: "Astro Starlight"
+sidebarTitle: "04 Astro Starlight"
+description: "稳健的 Astro 一体化方案：Astro 官方长期维护的标准文档主题，稳定、开箱即用。"
+---
+
+<div className="lab-record"><b>Specimen 04 / 07</b><span>稳健的 Astro 一体化方案 · 官方维护</span><span className="lab-record-r">动态核对至 2026-12-23</span></div>
+
+<p className="lab-lead">Astro 官方长期维护的标准文档主题。它不追逐最新的概念，却把多语言、侧栏、搜索与深浅色做成了一套可以放心升级的默认答案。</p>
+
+## 最新动态
+
+- **2026-12-21 · `@astrojs/starlight` 0.43.4**：新增高棉语、孟加拉语等语言支持，完整条目见官方 Releases。
+- **2026-11-13 · 0.43.0**：遵循 Astro 的 `scopedStyleStrategy`，默认值从 `where` 改为 `attribute`——这是破坏性变更，升级前需要检查自定义样式；Pagefind 搜索新增 `excludeSelectors` / `includeCharacters`；重构主题选择菜单以减少 JS。
+- **2026-05-07 · 0.39**：更灵活的侧边栏自动生成、样式改进、多语言 SEO 的 `x-default`，以及对 CJK 排版更友好的 `text-autospace`。
+- **生态基线**：底层 Astro 当前 npm 最新版本为 7.5.3。
+
+## 核心亮点
+
+- **单项目自由度高**：在同一个 Astro 项目中，`src/pages/index.astro` 可以完全脱离文档主题，用纯 HTML / CSS / Tailwind 自由发挥；`/docs` 交给 Starlight 处理。
+- **生态成熟稳定**：多语言、侧边栏、目录、Pagefind 搜索、深浅色模式全部开箱即用。
+- **官方长期维护**：没有 Pre-1.0 的升级焦虑，Astro 社区插件丰富。
+- **可选的连续感**：默认 MPA 手感，但可以手动开启 View Transitions 补齐过渡。
+
+## 优势与劣势
+
+<div className="lab-vgrid">
+  <div className="lab-vcol lab-vcol--good">
+    <h3>优势 · Pros</h3>
+    <ul>
+      <li>官方维护、版本稳定，没有 Pre-1.0 升级焦虑。</li>
+      <li>多语言、侧栏、目录、Pagefind 与深浅色开箱即用。</li>
+      <li>落地页与文档同项目完成，落地页可以完全自由手写。</li>
+      <li>Astro 社区插件丰富，CJK 排版与 SEO 细节持续打磨。</li>
+    </ul>
+  </div>
+  <div className="lab-vcol">
+    <h3>劣势 · Cons</h3>
+    <ul>
+      <li>AI 文档能力（如 `Copy as Markdown`、`llms.txt`）不如 Blume / Nimbus 开箱即用，需要额外装插件或写脚本。</li>
+      <li>默认 MPA 手感需手动开启 View Transitions 补齐。</li>
+      <li>0.43 的 `scopedStyleStrategy` 变更需要检查自定义样式。</li>
+    </ul>
+  </div>
+</div>
+
+## 六维速览
+
+| 维度 | 读数 |
+| :--- | :--- |
+| 定位 | Astro 官方长期维护的标准文档主题 |
+| 底层技术栈 / 形态 | Astro（开源） |
+| 换页手感与架构 | 默认纯静态 MPA（可开 View Transitions） |
+| 落地页 + 文档一体化 | 原生支持（同项目自由写首页） |
+| AI 原生能力 | 需插件或脚本补齐 |
+| 维护与成熟度 | 非常成熟稳定 |
+
+## 来源与延伸
+
+- [官方网站](https://starlight.astro.build)
+- [GitHub](https://github.com/withastro/starlight)
+- [Releases](https://github.com/withastro/starlight/releases)
+- [Starlight 0.39 发布博客](https://astro.build/blog/starlight-039/)
+- [npm：@astrojs/starlight](https://www.npmjs.com/package/@astrojs/starlight)
+
+<div className="lab-sources"><b>版本与日期核对</b>0.43.4（2026-12-21）、0.43.0（2026-11-13）、0.39（2026-05-07）与 Astro 7.5.3 等条目均核对自官方 Releases、官方博客与 npm，核对截至 2026-12-23。</div>
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/frameworks/vitepress"><span className="k">Next Specimen · 05</span><span className="t">VitePress</span><span class="d">个人轻量综合最优解：1.6.4 稳定、2.0 alpha 推进，入门文档推荐 vitepress@next。</span></a>
+  <a className="lab-nextcard" href="/guide/recommendation"><span className="k">Record 03 · Verdict</span><span className="t">回到最终选型建议</span><span className="d">想要 Astro 的稳、又不想承担 Pre-1.0 变动？这就是 Starlight 的位置。</span></a>
+</div>

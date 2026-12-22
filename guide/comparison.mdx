@@ -1,0 +1,46 @@
+---
+title: "读数表：核心指标横向对比"
+sidebarTitle: "01 读数表"
+description: "7 款框架、6 栏读数，一张表看清技术栈、换页手感、落地页一体化、AI 原生能力与维护成熟度。"
+---
+
+<div className="lab-record"><b>Record 01</b><span>Table · 核心指标横向对比</span><span className="lab-record-r">核对至 2026-12-23</span></div>
+
+<p className="lab-lead">七款框架放在同一张表里，差距不在「能不能做文档」，而在技术栈的轻重、翻页的连续感，以及面向 AI 的原生程度。</p>
+
+## 核心指标对比表
+
+| 框架 / 平台 | 底层技术栈 / 形态 | 换页手感与架构 | 落地页 + 文档一体化 | AI 原生能力 | 维护与成熟度 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Cloudflare Nimbus** | Astro（开源） | 视图过渡（SPA 级淡入上浮 + 状态保留） | 原生支持（`mode: custom`） | **极强**（`.md` / `llms.txt` / MCP / WebMCP） | Pre-1.0（迭代极快，CF 自用） |
+| **Fumadocs** | React / Next.js（开源） | 原生 React SPA 软路由（极丝滑） | 原生支持（完全自由） | **极强**（Copy MD / `llms.txt` / 搜索） | 成熟活跃，现代标杆 |
+| **Blume** | Astro + Vite（开源） | 默认纯静态 MPA（零前端框架 JS） | 通常与主站分包部署（如 T3 Code） | **极强**（Copy MD / `llms.txt` / MCP） | 新兴轻量，极简主义 |
+| **Astro Starlight** | Astro（开源） | 默认纯静态 MPA（可开 View Transitions） | 原生支持（同项目自由写首页） | 需插件或脚本补齐 | 非常成熟稳定 |
+| **VitePress** | Vue 3 + Vite（开源） | 原生 Vue 3 SPA 软路由（极丝滑） | 原生支持（内置首页模式/自定义组件） | 需插件或脚本补齐 | 极其成熟、生态稳定 |
+| **Docusaurus** | React（开源） | 原生 React SPA 软路由（丝滑） | 原生支持（`src/pages/index.tsx`） | 需社区插件补齐 | 老牌重型、企业级标配 |
+| **Mintlify** | 托管 SaaS 平台 | 原生现代无刷新切换（极丝滑） | 专注文档（常挂在 `docs.` 子域名） | **极强**（`llms.txt` / AI 问答 / MCP） | 成熟商业平台，开箱即用 |
+
+## 读表提示
+
+- **换页手感不由托管平台决定**：七款都能部署在 GitHub Pages 等静态托管上，真正拉开差距的是浏览器拿到文件后的换页机制，详见[三种换页机制](/guide/rendering)。
+- **「原生支持」与「需插件补齐」**：AI 原生能力一栏的差距，在 2026 年比过去更重要——`llms.txt`、纯 Markdown 原文与 MCP 正在变成文档站的默认配置。
+- **成熟度不等于适合度**：Pre-1.0 的 Nimbus 换来最快的迭代速度；稳定的 VitePress 把心智负担压到最低；Mintlify 则把部署运维整个接了过去。
+
+## 2026-12 版本注记
+
+下表把各框架截至 2026-12-23 的最新版本与动态压成一行，方便和上面的读数对照。点击框架名可进入对应的样本档案。
+
+| 框架 | 当前版本（核对至 2026-12-23） | 近期关注点 |
+| :--- | :--- | :--- |
+| [Cloudflare Nimbus](/frameworks/cloudflare-nimbus) | `0.21.1`（npm，2026-12-21） | 0.21.0 新增 API 组件；新建 Cloudflare 站点改用 `cf` CLI，要求 Node 24.x |
+| [Fumadocs](/frameworks/fumadocs) | `17.0.4`（2026-12-22） | Fumadocs 17 默认迁到 Base UI，代码高亮改用 Highlights；MDX 16 构建提速 |
+| [Blume](/frameworks/blume) | `2.3.2`（npm，2026-12-19） | 2.3.0 起，自定义 `.astro` 页面也会生成 Markdown 镜像 |
+| [Astro Starlight](/frameworks/astro-starlight) | `0.43.4`（2026-12-21） | 0.43 跟随 Astro 的 `scopedStyleStrategy`，属破坏性变更 |
+| [VitePress](/frameworks/vitepress) | `1.6.4` 稳定 / `2.0.0-alpha.21`（2026-10-25） | 入门文档推荐 `vitepress@next`，要求 Node.js 22+ |
+| [Docusaurus](/frameworks/docusaurus) | `3.10.2` 稳定（2026-07-10） | 3.10 是 v3 最后一个版本，可用 `future.v4` 预演 v4；v4 尚未正式发布 |
+| [Mintlify](/frameworks/mintlify) | Mintlify V2（2026-12-10 发布）/ CLI `4.3.204` | Sequoia v2 主题、Autopilot 正式 GA、前端迁移至 Vite |
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/guide/rendering"><span className="k">Record 02 · Mechanism</span><span className="t">三种换页机制</span><span className="d">把 GitHub Pages 上的「丝滑」拆开看：整页重载、软路由与 View Transitions 到底差在哪。</span></a>
+  <a className="lab-nextcard" href="/guide/recommendation"><span className="k">Record 03 · Verdict</span><span className="t">最终选型建议</span><span className="d">按你的优先级对号入座：7 条结论，每条都指向具体的样本与注意事项。</span></a>
+</div>

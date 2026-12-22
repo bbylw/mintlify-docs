@@ -1,0 +1,71 @@
+---
+title: "VitePress"
+sidebarTitle: "05 VitePress"
+description: "个人轻量项目综合最优解：基于 Vite + Vue 3 的极简静态站点生成器，轻巧、丝滑、省心。"
+---
+
+<div className="lab-record"><b>Specimen 05 / 07</b><span>个人轻量项目综合最优解 · Vue 3 + Vite</span><span className="lab-record-r">动态核对至 2026-12-23</span></div>
+
+<p className="lab-lead">基于 Vite + Vue 3 的极简静态站点生成器。它把「最丝滑的翻页体验」「最低的心智负担」和「极其稳定的生态」放在了同一个小盒子里。</p>
+
+## 最新动态
+
+- **稳定线：`1.6.4`**：npm 最新稳定版仍是 1.6.4（2025-08-05 发布），带来长期的 API 稳定与低维护成本。
+- **尝鲜线：`2.0.0-alpha.21`**（2026-10-25 发布）：2.0 仍在 alpha 阶段，适合愿意跟进新架构的用户。
+- **2026-11-10 · 入门文档更新**：官方 Getting Started 推荐使用 `vitepress@next`，并注明要求 Node.js 22+。
+- **2026-09-13 · 修复**：支持可选的 asset sharding；修正 Safari 下 CJK 全角符号的字重回退问题。
+- **项目活跃度**：Vue 官方维护的 GitHub 项目持续迭代，生态插件丰富。
+
+## 核心亮点
+
+- **轻巧且极度丝滑**：与 Fumadocs 同属「静态预渲染 HTML + 客户端 SPA 软路由」架构，部署在 GitHub Pages 上同样拥有零延迟瞬切 + 状态不丢的手感，但体积比 Next.js 轻得多。
+- **极低维护成本**：配置文件极少，`pnpm` / `bun` 启动与构建都是秒级完成。
+- **一体化自由**：内置首页模式与自定义组件，落地页和文档可以在同一个项目里完成。
+- **稳定优先**：1.x 长期稳定，2.0 在 alpha 中渐进推进；不想折腾的用户可以安心停在稳定线。
+
+## 优势与劣势
+
+<div className="lab-vgrid">
+  <div className="lab-vcol lab-vcol--good">
+    <h3>优势 · Pros</h3>
+    <ul>
+      <li>兼顾最丝滑的翻页体验、最低的心智负担与极其稳定的生态。</li>
+      <li>同样的 SPA 软路由手感，体积与工程复杂度远低于 Next.js。</li>
+      <li>启动与构建飞快，个人项目几乎不需要维护。</li>
+      <li>Vue 官方维护，配置面小、升级路径清晰。</li>
+    </ul>
+  </div>
+  <div className="lab-vcol">
+    <h3>劣势 · Cons</h3>
+    <ul>
+      <li>默认设计偏清爽克制，没有 Fumadocs 那么浓烈的极客暗黑风。</li>
+      <li>原生 AI 文档特性（如 `llms.txt`、Copy MD）需借助社区插件补齐。</li>
+      <li>2.0 仍在 alpha，尝鲜需要考虑稳定性；入门文档已开始推荐 `vitepress@next` 与 Node.js 22+。</li>
+    </ul>
+  </div>
+</div>
+
+## 六维速览
+
+| 维度 | 读数 |
+| :--- | :--- |
+| 定位 | 基于 Vite + Vue 3 的极简静态站点生成器 |
+| 底层技术栈 / 形态 | Vue 3 + Vite（开源） |
+| 换页手感与架构 | 原生 Vue 3 SPA 软路由（极丝滑） |
+| 落地页 + 文档一体化 | 原生支持（内置首页模式/自定义组件） |
+| AI 原生能力 | 需插件或脚本补齐 |
+| 维护与成熟度 | 极其成熟、生态稳定 |
+
+## 来源与延伸
+
+- [官方网站](https://vitepress.dev)
+- [中文入门指南](https://vitepress.dev/zh/guide/getting-started)
+- [GitHub](https://github.com/vuejs/vitepress)
+- [npm：vitepress](https://www.npmjs.com/package/vitepress)
+
+<div className="lab-sources"><b>版本与日期核对</b>稳定版 1.6.4（2025-08-05）、2.0.0-alpha.21（2026-10-25）、入门文档更新（2026-11-10）、Safari CJK 修复（2026-09-13）等条目均核对自官方文档、GitHub 与 npm，核对截至 2026-12-23。</div>
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/frameworks/docusaurus"><span className="k">Next Specimen · 06</span><span className="t">Docusaurus</span><span className="d">老牌企业级多版本标杆：3.10 是 v3 最后一版，v4 的 canary 已在路上。</span></a>
+  <a className="lab-nextcard" href="/guide/recommendation"><span className="k">Record 03 · Verdict</span><span className="t">回到最终选型建议</span><span className="d">最轻巧、同样丝滑、个人项目零心智——VitePress 的准确位置在这里。</span></a>
+</div>

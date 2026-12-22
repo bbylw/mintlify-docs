@@ -1,0 +1,59 @@
+---
+title: "导读：文档站的两位读者"
+sidebarTitle: "00 导读"
+description: "把 Markdown 渲染成 HTML 只是起点。2026 年的文档站，同时服务人类读者与 AI Agent。"
+---
+
+<div className="lab-record"><b>Record 00</b><span>导读 · Orientation</span><span className="lab-record-r">7 框架 / 3 机制 / 6 维 · 核对至 2026-12-23</span></div>
+
+<p className="lab-lead">在 AI Coding Agent 普及、静态部署成为标配的今天，文档站早已不只是「把 Markdown 渲染成 HTML」——它同时承担着面向人类的丝滑阅读体验，与面向 AI 的结构化数据分发。</p>
+
+## 两位读者，一份文档
+
+同一份文档，正在被两种完全不同的读者阅读。一位用眼睛翻页，一位用上下文窗口抓取；一位在乎落地页的第一眼，一位在乎 `llms.txt` 里有没有干净的结构。
+
+| 读者 | 在意什么 | 对应的能力 |
+| :--- | :--- | :--- |
+| 人类读者 | 第一眼好看、翻页连续、落地页能讲清故事 | 落地页与文档一体化、换页手感、微交互、视觉系统 |
+| AI Agent | 不渲染也能拿到完整、结构化的内容 | 每页 `.md`、`llms.txt` / `llms-full.txt`、Copy as Markdown、MCP / WebMCP |
+
+这份记录对比 2026 年最值得关注的 7 款现代文档框架与平台：**Cloudflare Nimbus**、**Fumadocs**、**Blume**、**Astro Starlight**、**VitePress**、**Docusaurus** 和 **Mintlify**。它们都部署在静态托管上，但翻页的手感、对 AI 的友好程度、以及落地页与文档的关系，各不相同。
+
+## 这份记录怎么读
+
+全篇分成两类内容，顶部两个标签页可以随时切换：
+
+- **选型指南（4 篇）**：读数表、三种换页机制、最终选型建议，加上你正在读的这篇导读。
+- **框架档案（7 篇）**：每款框架一份单独档案，包含**截至 2026 年 12 月的最新动态**、核心亮点、优势与劣势、六维速览与官方来源链接。
+
+## 七个样本
+
+| 编号 | 框架 | 一句话定位 | 档案 |
+| :--- | :--- | :--- | :--- |
+| 01 | Cloudflare Nimbus | 最值得押注的新星，Docs for humans and agents | [打开档案](/frameworks/cloudflare-nimbus) |
+| 02 | Fumadocs | 现代颜值与丝滑体验标杆 | [打开档案](/frameworks/fumadocs) |
+| 03 | Blume | 极简 AI 原生代表，T3 Code 同款 | [打开档案](/frameworks/blume) |
+| 04 | Astro Starlight | 稳健的 Astro 一体化方案 | [打开档案](/frameworks/astro-starlight) |
+| 05 | VitePress | 个人轻量项目综合最优解 | [打开档案](/frameworks/vitepress) |
+| 06 | Docusaurus | 老牌企业级多版本标杆 | [打开档案](/frameworks/docusaurus) |
+| 07 | Mintlify | 专注文档的商业托管平台标杆 | [打开档案](/frameworks/mintlify) |
+
+## 一个核心结论
+
+七款框架都可以部署在 GitHub Pages 上，但「丝不丝滑」并不由托管方决定。GitHub Pages 只负责分发静态文件，真正决定换页手感的是**浏览器拿到文件之后的换页机制**：
+
+- **纯静态 MPA**：每次点击都整页重载，首屏最轻、最省内存。
+- **静态导出 SPA**：预加载页面数据，点击后只替换正文，外壳与状态留在内存里。
+- **增强型静态过渡**：在静态 HTML 之上叠加 View Transitions，兼顾轻量与连续感。
+
+详细拆解见[实验解析：三种换页机制](/guide/rendering)，想亲手对比可以回[实验室首页](/#bench)操作三台样本机。
+
+## 两条阅读路径
+
+- **十分钟选型**：先看[核心指标横向对比](/guide/comparison)，再读[最终选型建议](/guide/recommendation)，最后打开对应样本档案核对最新动态。
+- **深度研究**：从[三种换页机制](/guide/rendering)读起，再把 7 份样本档案逐一看完；每份档案都标注了版本、日期与官方来源，核对截至 2026-12-23。
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/guide/comparison"><span className="k">Record 01 · Table</span><span className="t">核心指标横向对比</span><span className="d">7 款框架 × 6 栏读数，一页看完技术栈、换页手感、落地页一体化、AI 能力与成熟度。</span></a>
+  <a className="lab-nextcard" href="/guide/rendering"><span className="k">Record 02 · Mechanism</span><span className="t">三种换页机制</span><span className="d">同样部署在 GitHub Pages，为什么 A、B、C 三台样本机的手感差这么多？</span></a>
+</div>

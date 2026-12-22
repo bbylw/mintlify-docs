@@ -1,0 +1,70 @@
+---
+title: "Blume"
+sidebarTitle: "03 Blume"
+description: "极简 AI 原生代表，T3 Code 同款：零配置的超轻量 Astro + Vite 文档引擎。"
+---
+
+<div className="lab-record"><b>Specimen 03 / 07</b><span>极简 AI 原生代表 · T3 Code 同款</span><span className="lab-record-r">动态核对至 2026-12-23</span></div>
+
+<p className="lab-lead">极简 AI 原生代表，T3 Code 同款。零配置的超轻量 Astro + Vite 文档引擎，把一个目录的 Markdown 变成极快、极干净的静态文档。</p>
+
+## 最新动态
+
+- **2026-12-19 · v2.3.2**：npm 最新版本；新增 `ai.assistant.disclosure` 等配置项。
+- **2026-12-10 · v2.3.0**：自定义 `.astro` 页面也会生成 Markdown 镜像——提供 `.md` / `.mdx` URL、支持 `Accept: text/markdown`，并自动进入 `llms.txt` / `llms-full.txt`。
+- **2026-12-18 · 文档更新**：同步确认 Astro + Vite、零配置、核心主题零客户端框架 JS、`llms.txt` / `llms-full.txt`、原始 `.md`、由 OpenAPI 描述生成的 JSON API、`Copy as Markdown`、`Open in chat`、可选 MCP、Orama / Pagefind 双搜索，以及 `blume version` / `translate` / `add` / `eject` / `audit` / `validate` / `eval` 等 CLI 命令。
+- **案例更新 · Telemetry**：2026-08-07 首版 29 页，如今已扩展到 38 页、20 篇集成指南，采用 Cloudflare 静态托管。
+- **典型架构 · T3 Code**：`pingdotgg/t3code` 采用 `@t3tools/docs`（Blume）负责文档，与纯 Astro 7 编写的 `apps/marketing` 落地页在构建时合并部署。
+
+## 核心亮点
+
+- **极致零配置**：只需一个存放 `.md` / `.mdx` 的目录与 `blume.config.ts`，CLI 自动在隐藏目录 `.blume/` 中驱动 Astro 输出纯静态 HTML。
+- **默认零客户端框架 JS**：核心主题极致轻快，内置 Orama 本地搜索（也可换成 Pagefind）。
+- **原生面向 AI**：开箱即带 `Copy as Markdown`、页面 `.md` 原始地址、`llms.txt` / `llms-full.txt` 与 MCP Server 支持。
+- **为分包部署而生**：适合已有独立落地页、只想在 Monorepo 中单独挂载纯静态 `/docs` 的团队。
+
+## 优势与劣势
+
+<div className="lab-vgrid">
+  <div className="lab-vcol lab-vcol--good">
+    <h3>优势 · Pros</h3>
+    <ul>
+      <li>启动与构建飞快，结构极其干净，几乎没有需要维护的配置。</li>
+      <li>默认零客户端框架 JS，同时保持极简的 AI 原生界面。</li>
+      <li>与 T3 Code 一类「独立落地页 + 纯静态文档」的 Monorepo 架构天然契合。</li>
+      <li>自定义 `.astro` 页面同样输出 Markdown 镜像，AI 可读范围覆盖整站。</li>
+    </ul>
+  </div>
+  <div className="lab-vcol">
+    <h3>劣势 · Cons</h3>
+    <ul>
+      <li>默认走纯静态多页（MPA）模式。</li>
+      <li>连续翻页的顺滑度与微交互精致度不如 SPA 派框架（Fumadocs / VitePress）。</li>
+      <li>作为新兴框架，生态与插件体量仍在积累。</li>
+    </ul>
+  </div>
+</div>
+
+## 六维速览
+
+| 维度 | 读数 |
+| :--- | :--- |
+| 定位 | 零配置的超轻量 Astro + Vite 文档引擎 |
+| 底层技术栈 / 形态 | Astro + Vite（开源） |
+| 换页手感与架构 | 默认纯静态 MPA（零前端框架 JS） |
+| 落地页 + 文档一体化 | 通常与主站分包部署（如 T3 Code） |
+| AI 原生能力 | 极强（Copy MD / `llms.txt` / MCP） |
+| 维护与成熟度 | 新兴轻量，极简主义 |
+
+## 来源与延伸
+
+- [官方网站](https://useblume.dev)
+- [GitHub](https://github.com/haydenbleasel/blume)
+- [npm：blume](https://www.npmjs.com/package/blume)
+
+<div className="lab-sources"><b>版本与日期核对</b>v2.3.2（2026-12-19）、v2.3.0（2026-12-10）、官方文档更新（2026-12-18）、Telemetry 案例与 T3 Code 架构等条目均核对自官方文档与 npm，核对截至 2026-12-23。</div>
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/frameworks/astro-starlight"><span className="k">Next Specimen · 04</span><span className="t">Astro Starlight</span><span className="d">稳健的 Astro 一体化方案：0.43.4 更新语言支持，0.43 跟随 Astro 调整样式策略。</span></a>
+  <a className="lab-nextcard" href="/guide/recommendation"><span className="k">Record 03 · Verdict</span><span className="t">回到最终选型建议</span><span className="d">已有一份独立落地页？看看 Blume 在 7 条结论里站在哪一格。</span></a>
+</div>

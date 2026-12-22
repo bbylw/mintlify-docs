@@ -1,0 +1,73 @@
+---
+title: "Docusaurus"
+sidebarTitle: "06 Docusaurus"
+description: "老牌企业级多版本标杆：Meta 开源的 React 文档框架，多版本、国际化与插件生态扎实。"
+---
+
+<div className="lab-record"><b>Specimen 06 / 07</b><span>老牌企业级多版本标杆 · Meta 开源</span><span className="lab-record-r">动态核对至 2026-12-23</span></div>
+
+<p className="lab-lead">Meta 开源的老牌 React 文档框架。当一份文档需要同时维护 v1、v2、v3，还要处理复杂国际化时，Docusaurus 仍是那个最稳妥的答案。</p>
+
+## 最新动态
+
+- **3.10 是 v3.x 的最后一个版本**：3.10.0 于 2026-04-07 发布，稳定版 3.10.2 于 2026-07-10 发布，全部为 v4 铺路。
+- **提前启用 v4 变更**：在配置中打开 `future.v4: true`，即可提前体验 `siteStorageNamespacing`、`fasterByDefault`、`mdx1CompatDisabledByDefault` 等 v4 行为。
+- **Docusaurus Faster 已稳定**：v4 会默认开启（基于 Rspack 1.7）；v4 目前尚未正式发布，npm canary 版本为 `4.0.0-canary-7275-3f427e7`。
+- **3.10 其他变化**：支持 Algolia DocSearch v4 与 AskAI 建议问题；`create-docusaurus` 移除多个第三方依赖；Monorepo 升级到 React 19（v4 将不再支持 React 18）。
+- **官方说明**：完整发布说明见 Docusaurus 官方博客的 3.10 发布文章。
+
+## 核心亮点
+
+- **翻页同样丝滑**：基于 React 静态预渲染 + 客户端 SPA，部署在 GitHub Pages 上同样无整页刷新闪烁，侧栏与滚动状态保留。
+- **企业级功能完备**：多版本文档归档（v1 / v2 / v3）、复杂国际化、老牌插件生态非常扎实。
+- **落地页与文档一体**：在 `src/pages/index.tsx` 写任意 React 落地页，文档放在 `/docs`，同一项目统一部署。
+- **升级路径清晰**：3.10 已提供 `future.v4` 开关，方便大型项目提前验证 v4 行为。
+
+## 优势与劣势
+
+<div className="lab-vgrid">
+  <div className="lab-vcol lab-vcol--good">
+    <h3>优势 · Pros</h3>
+    <ul>
+      <li>适合需要长期维护多个历史版本（v1 / v2 / v3）的大型开源项目或团队。</li>
+      <li>多版本归档、国际化与插件生态成熟扎实。</li>
+      <li>React SPA 软路由带来丝滑翻页手感，且无整页刷新闪烁。</li>
+      <li>3.10 提供 v4 预演开关，升级路径相对可控。</li>
+    </ul>
+  </div>
+  <div className="lab-vcol">
+    <h3>劣势 · Cons</h3>
+    <ul>
+      <li>默认 Infima UI 的视觉与微交互偏「上一代」，魔改成本高。</li>
+      <li>缺少开箱即用的 AI 文档能力，需要社区插件补齐。</li>
+      <li>工程模板与配置偏重，维护成本高于 Astro / VitePress 方案。</li>
+      <li>v4 尚未正式发布，React 19 与 v4 迁移需要提前规划。</li>
+    </ul>
+  </div>
+</div>
+
+## 六维速览
+
+| 维度 | 读数 |
+| :--- | :--- |
+| 定位 | Meta 开源的老牌 React 文档框架 |
+| 底层技术栈 / 形态 | React（开源） |
+| 换页手感与架构 | 原生 React SPA 软路由（丝滑） |
+| 落地页 + 文档一体化 | 原生支持（`src/pages/index.tsx`） |
+| AI 原生能力 | 需社区插件补齐 |
+| 维护与成熟度 | 老牌重型、企业级标配 |
+
+## 来源与延伸
+
+- [官方网站](https://docusaurus.io)
+- [3.10 发布博客（中文）](https://docusaurus.io/zh-CN/blog/releases/3.10)
+- [GitHub](https://github.com/facebook/docusaurus)
+- [Releases](https://github.com/facebook/docusaurus/releases)
+- [npm：@docusaurus/core](https://www.npmjs.com/package/@docusaurus/core)
+
+<div className="lab-sources"><b>版本与日期核对</b>3.10.2 稳定版（2026-07-10）、3.10.0（2026-04-07）、v4 canary 与 3.10 变更条目均核对自官方博客、GitHub 与 npm，核对截至 2026-12-23。</div>
+
+<div className="lab-nextgrid">
+  <a className="lab-nextcard" href="/frameworks/mintlify"><span className="k">Next Specimen · 07</span><span className="t">Mintlify</span><span className="d">专注文档的商业托管平台：V2 为 Agent 时代重建，AI Agent 已占文档流量 80%+。</span></a>
+  <a className="lab-nextcard" href="/guide/recommendation"><span className="k">Record 03 · Verdict</span><span className="t">回到最终选型建议</span><span className="d">长期维护多版本文档的团队，Docusaurus 在结论表里的位置很明确。</span></a>
+</div>
