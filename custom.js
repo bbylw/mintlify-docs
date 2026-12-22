@@ -1,5 +1,6 @@
 /* 换页手感实验室 — global runtime (loaded on every page) */
 (function () {
+  document.documentElement.lang = 'zh-CN';
   var FONT_ID = 'lab-webfonts';
 
   function pad(n, len) {
@@ -195,7 +196,7 @@
     root.dataset.ready = '1';
     root.innerHTML =
       '<div class="lab-bench-bar">' +
-        '<div class="lab-bench-hint"><i></i>三台样本机内容相同，只有换页机制不同 — 点击任意页面链接开始</div>' +
+        '<div class="lab-bench-hint"><i></i>三台样本机内容相同，只有换页机制不同 — 点任意链接开始</div>' +
         '<div class="lab-bench-actions">' +
           '<button type="button" class="lab-btn lab-btn--sm" data-bench-sync>同时翻页</button>' +
           '<button type="button" class="lab-btn lab-btn--sm lab-btn--ghost" data-bench-reset>全部复位</button>' +
@@ -220,6 +221,8 @@
       if (ind) ind.textContent = pad(s.page + 1, 2) + ' / 03';
       el.querySelectorAll('.lab-mini-item').forEach(function (b, i) {
         b.classList.toggle('is-active', i === s.page);
+        if (i === s.page) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
       });
       var grp = el.querySelector('.lab-mini-group');
       if (grp) grp.setAttribute('aria-expanded', String(s.open));
@@ -481,12 +484,12 @@
         '<div class="lab-cal-done" data-cal-done hidden>' +
           '<div class="lab-cal-kicker">校准完成 · Calibrated</div>' +
           '<h3 class="lab-cal-q">三个问题，一份结论。</h3>' +
-          '<p class="lab-cal-done-text">结论签已经生成在右侧。它不是评分，只是把你刚才的三个取舍，对准到一份样本档案上；如果哪一步犹豫了，随时可以重新校准。</p>' +
+          '<p class="lab-cal-done-text">结论签已经生成。它不是评分，只是把你刚才的三个取舍，对准到一份样本档案上；如果哪一步犹豫了，随时可以重新校准。</p>' +
         '</div>' +
       '</div>' +
       '<div class="lab-cal-right">' +
         '<div class="lab-cal-slip-head"><b>校准签</b><span>Calibration Slip</span></div>' +
-        '<div data-cal-body></div>' +
+        '<div data-cal-body aria-live="polite"></div>' +
       '</div>';
 
     var step = 0;
@@ -503,7 +506,7 @@
       '<div class="lab-cal-empty" data-cal-empty>' +
         '<span class="lab-mono">Awaiting answers</span>' +
         '<span class="lab-latin">Three questions, one specimen.</span>' +
-        '<p>回答左侧三个问题，得到属于你的框架结论签，并直达对应的样本档案。</p>' +
+        '<p>回答三个问题，得到属于你的框架结论签，并直达对应的样本档案。</p>' +
       '</div>';
 
     function renderCal() {
@@ -543,11 +546,62 @@
   }
 
   /* ------------------------------------------------------------
+     5b. Docs tables — fit on phones, cue horizontal scroll when needed
+     ------------------------------------------------------------ */
+  function initTables() {
+    var wraps = document.querySelectorAll('[data-component-item="docs-table"]');
+    wraps.forEach(function (wrap) {
+      var scroller = wrap.querySelector('[data-component-item="docs-table-scroller"]');
+      var table = wrap.querySelector('table');
+      if (!scroller || !table) return;
+      var headRow = table.querySelector('thead tr') || table.querySelector('tr');
+      var cols = headRow ? headRow.children.length : 0;
+      if (!cols) return;
+      wrap.setAttribute('data-lab-cols', String(cols));
+      var overflow = scroller.scrollWidth > scroller.clientWidth + 2;
+      wrap.classList.toggle('is-overflowing', overflow);
+      var hint = wrap.querySelector('.lab-table-hint');
+      if (overflow) {
+        if (!hint) {
+          hint = document.createElement('div');
+          hint.className = 'lab-table-hint';
+          hint.innerHTML = '<span></span><i aria-hidden="true"></i>';
+          wrap.appendChild(hint);
+        }
+        var txt = hint.querySelector('span');
+        if (txt) txt.textContent = '左右滑动查看全部 ' + cols + ' 列';
+        scroller.setAttribute('aria-label', '数据表格，可左右滑动查看全部 ' + cols + ' 列');
+      } else {
+        if (hint && hint.parentNode) hint.parentNode.removeChild(hint);
+        scroller.removeAttribute('aria-label');
+      }
+      var sync = function () {
+        var end = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+        wrap.classList.toggle('is-at-end', end);
+      };
+      if (!scroller.dataset.labTableBound) {
+        scroller.dataset.labTableBound = '1';
+        scroller.addEventListener('scroll', sync, { passive: true });
+      }
+      sync();
+    });
+  }
+
+  /* ------------------------------------------------------------
      6. Boot & SPA navigation
      ------------------------------------------------------------ */
+  function refreshTables() {
+    initTables();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { initTables(); });
+    }
+    window.setTimeout(initTables, 420);
+  }
+
   function initLab() {
     initLabBench();
     initLabCal();
+    initTables();
     initReveal();
     updateEdge();
   }
@@ -558,13 +612,19 @@
     setTimeout(function () {
       document.documentElement.classList.add('lab-ready');
       initLab();
+      refreshTables();
     }, 700);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', updateEdge, { passive: true });
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    updateEdge();
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(initTables, 150);
+  }, { passive: true });
   window.addEventListener('mintlify:navigate', function () {
-    setTimeout(function () { ensureFonts(); initLab(); }, 90);
+    setTimeout(function () { ensureFonts(); initLab(); refreshTables(); }, 90);
   });
 
   if (document.readyState === 'loading') {

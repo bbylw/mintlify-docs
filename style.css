@@ -1791,11 +1791,15 @@ html.lab-ready .lab-reveal.is-in {
 
 @media (max-width: 640px) {
   .lab-ticker {
-    font-size: 9px;
-    letter-spacing: 0.1em;
+    gap: 8px;
+    font-size: 8.5px;
+    letter-spacing: 0.065em;
+  }
+  .lab-ticker span:nth-child(2) {
+    display: none;
   }
   .lab-ticker span:last-child {
-    display: none;
+    display: inline-flex;
   }
   .lab-hero::before,
   .lab-hero::after {
@@ -1949,4 +1953,122 @@ html.lab-ready .lab-reveal.is-in {
   display: flex;
   flex-direction: column;
   min-height: 0;
+}
+
+
+/* ============================================================
+   6. Detail polish pass
+   ============================================================ */
+.lab-hover-only {
+  display: inline;
+}
+@media (hover: none), (max-width: 640px) {
+  .lab-hover-only {
+    display: none;
+  }
+}
+
+/* one rule closes the index: the section's own hairline follows */
+.lab-index .lab-row:last-child {
+  border-bottom: 0;
+}
+
+
+/* crisp keyboard focus on the lab's own controls */
+.lab-landing a:focus-visible,
+.lab-landing button:focus-visible,
+[data-lab-cal] button:focus-visible {
+  outline: 2px solid var(--lab-accent);
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+/* mobile docs tables: fit 3/4-col tables; 6-col comparison scrolls with a cue */
+@media (max-width: 767px) {
+  [data-layout-item="page-title"] {
+    font-size: clamp(24px, 6.9vw, 27px) !important;
+    line-height: 1.36 !important;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  [data-layout-item="page-title"]::after {
+    flex-basis: 12px !important;
+    min-width: 12px !important;
+  }
+  [data-component-item="docs-table"][data-lab-cols="3"] table,
+  [data-component-item="docs-table"][data-lab-cols="4"] table {
+    width: 100% !important;
+    table-layout: auto !important;
+  }
+  [data-component-item="docs-table"] table th,
+  [data-component-item="docs-table"] table td {
+    padding-right: 8px;
+  }
+  [data-component-item="docs-table"][data-lab-cols="6"] th:first-child,
+  [data-component-item="docs-table"][data-lab-cols="6"] td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    padding-right: 10px;
+    background: var(--gray-2);
+    box-shadow: 1px 0 0 var(--lab-line-soft);
+  }
+  [data-component-item="docs-table"].is-overflowing:not(.is-at-end) [data-component-item="docs-table-scroller"] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+  }
+}
+
+.lab-table-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -2px;
+  font-family: var(--lab-mono);
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  color: var(--lab-ink-55);
+  white-space: nowrap;
+}
+.lab-table-hint i {
+  flex: 1;
+  height: 1px;
+  background: var(--lab-line);
+  position: relative;
+  display: block;
+}
+.lab-table-hint i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--lab-accent);
+  opacity: 0.8;
+}
+
+
+@media (max-width: 640px) {
+  .lab-mini-item {
+    padding: 6px 2px;
+  }
+  .lab-mini-group {
+    padding: 9px 2px 6px;
+  }
+  .lab-mini-link {
+    padding: 6px 2px;
+  }
+}
+
+[data-layout-item="article"] a:focus-visible {
+  outline: 2px solid var(--lab-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .lab-mini-viewport {
+    overscroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
