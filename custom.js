@@ -2,9 +2,31 @@
 (function () {
   document.documentElement.lang = 'zh-CN';
   var FONT_ID = 'lab-webfonts';
+  var runningInit = false;
+  var mo = null;
+  var moTimer = null;
+  var tableRO = null;
 
   function pad(n, len) {
     return String(n).padStart(len, '0');
+  }
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* ------------------------------------------------------------
+     0. Route flag (used to prevent stale tab highlight on /)
+     ------------------------------------------------------------ */
+  function syncRouteClass() {
+    var isHome = Boolean(document.querySelector('.pt-landing'));
+    if (document.documentElement.classList.contains('lab-is-home') !== isHome) {
+      document.documentElement.classList.toggle('lab-is-home', isHome);
+    }
   }
 
   /* ------------------------------------------------------------
@@ -30,12 +52,13 @@
   }
 
   /* ------------------------------------------------------------
-     2. Scroll reveal
+     2. Scroll reveal (immediately show items already in/above view)
      ------------------------------------------------------------ */
   var io = null;
   function initReveal() {
     var els = document.querySelectorAll('.lab-reveal:not(.is-in)');
     if (!els.length) return;
+    var cutoff = (window.innerHeight || 900) * 1.15;
     if (!('IntersectionObserver' in window)) {
       els.forEach(function (el) { el.classList.add('is-in'); });
       return;
@@ -48,9 +71,17 @@
             io.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '0px 0px -7% 0px', threshold: 0.05 });
+      }, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 });
     }
-    els.forEach(function (el) { io.observe(el); });
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < cutoff) {
+        el.classList.add('is-in');
+        io.unobserve(el);
+      } else {
+        io.observe(el);
+      }
+    });
   }
 
   /* ------------------------------------------------------------
@@ -80,6 +111,7 @@
      ------------------------------------------------------------ */
   var MINI_PAGES = [
     {
+      slug: 'overview',
       label: '概览',
       title: '概览',
       paras: [
@@ -90,6 +122,7 @@
       ]
     },
     {
+      slug: 'guide',
       label: '指南',
       title: '指南',
       paras: [
@@ -100,6 +133,7 @@
       ]
     },
     {
+      slug: 'reference',
       label: '参考',
       title: '参考',
       paras: [
@@ -138,6 +172,12 @@
     }
   ];
 
+  var BENCH_EVENTS = {
+    A: { text: '整页重载 · 状态清空', cls: 'is-reset' },
+    B: { text: '软路由瞬切 · 保态', cls: 'is-kept' },
+    C: { text: '180ms 淡入 · 保态', cls: 'is-vt' }
+  };
+
   function miniPageHTML(idx) {
     var p = MINI_PAGES[idx];
     var paras = p.paras.map(function (t) {
@@ -170,7 +210,7 @@
           '<span class="lab-machine-fig">' + m.fig + '</span>' +
         '</div>' +
         '<div class="lab-window">' +
-          '<div class="lab-window-bar"><b>sample docs</b><span data-page-indicator>01 / 03</span></div>' +
+          '<div class="lab-window-bar"><b class="lab-window-path" data-page-path>/docs/overview</b><span data-page-indicator>01 / 03</span></div>' +
           '<div class="lab-window-body">' +
             '<div class="lab-mini-side">' +
               '<div class="lab-mini-brand">MINI DOC</div>' +
@@ -182,8 +222,11 @@
           '</div>' +
         '</div>' +
         '<div class="lab-state" aria-live="polite">' +
-          '<span><em>STATE</em>侧栏 <b data-state-sidebar class="is-on">展开</b></span>' +
-          '<span>滚动 <b data-state-scroll>000px</b></span>' +
+          '<div class="lab-state-metrics">' +
+            '<span><em>STATE</em>侧栏 <b data-state-sidebar class="is-on">展开</b></span>' +
+            '<span>滚动 <b data-state-scroll>000px</b></span>' +
+          '</div>' +
+          '<span class="lab-state-event" data-state-event>就绪</span>' +
         '</div>' +
         '<p class="lab-machine-note">' + m.note + '</p>' +
       '</div>'
@@ -196,17 +239,33 @@
     root.dataset.ready = '1';
     root.innerHTML =
       '<div class="lab-bench-bar">' +
-        '<div class="lab-bench-hint"><i></i>三台样本机内容相同，只有换页机制不同 — 点任意链接开始</div>' +
+        '<div class="lab-bench-hint"><i aria-hidden="true"></i>三台样本机内容相同，只有换页机制不同 — 点任意链接开始</div>' +
         '<div class="lab-bench-actions">' +
           '<button type="button" class="lab-btn lab-btn--sm" data-bench-sync>同时翻页</button>' +
           '<button type="button" class="lab-btn lab-btn--sm lab-btn--ghost" data-bench-reset>全部复位</button>' +
         '</div>' +
       '</div>' +
       '<div class="lab-machines">' + MACHINES.map(benchMachineHTML).join('') + '</div>' +
-      '<p class="lab-bench-foot">机制演示，非基准测试：三台样本机均为状态模拟的迷你文档，不加载真实框架，也不测量加载耗时。三种机制的真实归属见 Fig. 02 与《三种换页机制》。</p>';
+      '<p class="lab-bench-foot">机制演示，非基准测试：三台样本机均为状态模拟的迷你文档，不加载真实框架，也不测量加载耗时。三种机制的真实归属见下方「02 样本索引」与 <a href="/guide/rendering">《三种换页机制》</a>。</p>';
 
     var machines = Array.prototype.slice.call(root.querySelectorAll('.lab-machine'));
     var states = new Map();
+
+    function setEvent(el, mode) {
+      var ev = el.querySelector('[data-state-event]');
+      if (!ev) return;
+      ev.classList.remove('is-reset', 'is-kept', 'is-vt');
+      if (!mode) {
+        ev.textContent = '就绪';
+        return;
+      }
+      var info = BENCH_EVENTS[mode];
+      if (!info) return;
+      ev.textContent = info.text;
+      // Trigger subtle re-highlight on repeated page turns
+      void ev.offsetWidth;
+      ev.classList.add(info.cls);
+    }
 
     function updateState(el, s) {
       var vp = el.querySelector('[data-viewport]');
@@ -219,6 +278,10 @@
       if (sc) sc.textContent = pad(Math.round(vp ? vp.scrollTop : 0), 3) + 'px';
       var ind = el.querySelector('[data-page-indicator]');
       if (ind) ind.textContent = pad(s.page + 1, 2) + ' / 03';
+      var pathEl = el.querySelector('[data-page-path]');
+      if (pathEl && MINI_PAGES[s.page]) {
+        pathEl.textContent = '/docs/' + MINI_PAGES[s.page].slug;
+      }
       el.querySelectorAll('.lab-mini-item').forEach(function (b, i) {
         b.classList.toggle('is-active', i === s.page);
         if (i === s.page) b.setAttribute('aria-current', 'page');
@@ -275,6 +338,7 @@
         applyPage(el, s, mode === 'C');
         if (vp) vp.scrollTop = top;
       }
+      setEvent(el, mode);
       updateState(el, s);
     }
 
@@ -307,6 +371,7 @@
           var vp = el.querySelector('[data-viewport]');
           if (vp) vp.scrollTop = 0;
           applyPage(el, s, false);
+          setEvent(el, null);
           updateState(el, s);
         });
         return;
@@ -425,14 +490,12 @@
     }
   };
 
-  var CAL_ORDER = ['mintlify', 'docusaurus', 'nimbus', 'fumadocs', 'vitepress', 'blume', 'starlight'];
-
   function calQuestionsHTML() {
     return CAL_QUESTIONS.map(function (q, idx) {
       var opts = q.options.map(function (o, i) {
         var attr = o.result ? ' data-result="' + o.result + '"' : ' data-next="' + o.next + '"';
         return (
-          '<button type="button" class="lab-cal-opt"' + attr + '>' +
+          '<button type="button" class="lab-cal-opt"' + attr + ' data-opt-label="' + escapeHTML(o.label) + '">' +
             '<span class="lab-cal-opt-key">' + String.fromCharCode(65 + i) + '</span>' +
             '<span class="lab-cal-opt-body">' +
               '<span class="lab-cal-opt-label">' + o.label + '</span>' +
@@ -451,6 +514,23 @@
     }).join('');
   }
 
+  function calTrailHTML(history) {
+    return history.map(function (item) {
+      return (
+        '<span class="lab-cal-chip">' +
+          '<b>Q' + (item.step + 1) + '</b>' +
+          escapeHTML(item.label) +
+        '</span>'
+      );
+    }).join('');
+  }
+
+  function calDoneHeading(count) {
+    if (count <= 1) return '一问定锚，一份结论。';
+    if (count === 2) return '两问收敛，一份结论。';
+    return '三个问题，一份结论。';
+  }
+
   function calSlipHTML(key) {
     var r = CAL_RESULTS[key];
     return (
@@ -461,6 +541,7 @@
         '<div class="lab-cal-result-quote">' + r.quote + '<small>' + r.note + '</small></div>' +
         '<div class="lab-cal-result-foot">' +
           '<a class="lab-btn" href="' + r.href + '">打开样本档案</a>' +
+          '<button type="button" class="lab-cal-clear" data-cal-back>返回上一题</button>' +
           '<button type="button" class="lab-cal-clear" data-cal-reset>重新校准</button>' +
         '</div>' +
       '</div>'
@@ -478,13 +559,18 @@
             '<i data-meter-dot class="is-on"></i><i data-meter-dot></i><i data-meter-dot></i>' +
             '<span data-meter-label>Q1 / 03</span>' +
           '</div>' +
+          '<div class="lab-cal-trail" data-cal-trail hidden></div>' +
           calQuestionsHTML() +
-          '<button type="button" class="lab-cal-clear" data-cal-reset hidden>重新回答</button>' +
+          '<div class="lab-cal-actions">' +
+            '<button type="button" class="lab-cal-clear" data-cal-back hidden>返回上一题</button>' +
+            '<button type="button" class="lab-cal-clear" data-cal-reset hidden>重新回答</button>' +
+          '</div>' +
         '</div>' +
         '<div class="lab-cal-done" data-cal-done hidden>' +
           '<div class="lab-cal-kicker">校准完成 · Calibrated</div>' +
-          '<h3 class="lab-cal-q">三个问题，一份结论。</h3>' +
-          '<p class="lab-cal-done-text">结论签已经生成。它不是评分，只是把你刚才的三个取舍，对准到一份样本档案上；如果哪一步犹豫了，随时可以重新校准。</p>' +
+          '<h3 class="lab-cal-q" data-cal-done-title>三个问题，一份结论。</h3>' +
+          '<div class="lab-cal-trail" data-cal-done-trail hidden></div>' +
+          '<p class="lab-cal-done-text">结论签已经生成。它不是评分，只是把你刚才的取舍对准到一份样本档案上；如果哪一步犹豫了，可以返回上一题或重新校准。</p>' +
         '</div>' +
       '</div>' +
       '<div class="lab-cal-right">' +
@@ -494,11 +580,16 @@
 
     var step = 0;
     var result = null;
+    var history = [];
     var qWrap = root.querySelector('[data-cal-questions]');
     var qBlocks = root.querySelectorAll('.lab-cal-qblock');
     var dots = root.querySelectorAll('[data-meter-dot]');
     var label = root.querySelector('[data-meter-label]');
+    var trailEl = root.querySelector('[data-cal-trail]');
     var doneBox = root.querySelector('[data-cal-done]');
+    var doneTitle = root.querySelector('[data-cal-done-title]');
+    var doneTrail = root.querySelector('[data-cal-done-trail]');
+    var inlineBack = root.querySelector('[data-cal-questions] [data-cal-back]');
     var inlineReset = root.querySelector('[data-cal-questions] [data-cal-reset]');
     var body = root.querySelector('[data-cal-body]');
 
@@ -511,13 +602,29 @@
 
     function renderCal() {
       var done = result !== null;
+      var hasHist = history.length > 0;
+      root.classList.toggle('is-calibrated', done);
       if (qWrap) qWrap.hidden = done;
       if (doneBox) doneBox.hidden = !done;
       qBlocks.forEach(function (b, i) { b.hidden = done || i !== step; });
-      dots.forEach(function (d, i) { d.classList.toggle('is-on', i <= step); });
+      var activeDot = done ? Math.min(2, history.length - 1) : step;
+      dots.forEach(function (d, i) { d.classList.toggle('is-on', i <= activeDot); });
       if (label) label.textContent = 'Q' + (step + 1) + ' / 03';
+      var trailMarkup = hasHist ? calTrailHTML(history) : '';
+      if (trailEl) {
+        trailEl.innerHTML = trailMarkup;
+        trailEl.hidden = done || !hasHist;
+      }
+      if (doneTrail) {
+        doneTrail.innerHTML = trailMarkup;
+        doneTrail.hidden = !done || !hasHist;
+      }
+      if (done && doneTitle) {
+        doneTitle.textContent = calDoneHeading(history.length);
+      }
       if (body) body.innerHTML = done ? calSlipHTML(result) : EMPTY_HTML;
-      if (inlineReset) inlineReset.hidden = done || step === 0;
+      if (inlineBack) inlineBack.hidden = done || !hasHist;
+      if (inlineReset) inlineReset.hidden = done || !hasHist;
     }
 
     root.addEventListener('click', function (e) {
@@ -525,6 +632,9 @@
       if (!(t instanceof Element)) return;
       var opt = t.closest('.lab-cal-opt');
       if (opt && root.contains(opt)) {
+        var curQ = CAL_QUESTIONS[step];
+        var optLabel = opt.dataset.optLabel || '';
+        history.push({ step: step, kicker: curQ ? curQ.kicker : '', label: optLabel });
         if (opt.dataset.result) {
           result = opt.dataset.result;
         } else if (opt.dataset.next) {
@@ -534,10 +644,21 @@
         renderCal();
         return;
       }
+      var back = t.closest('[data-cal-back]');
+      if (back && root.contains(back)) {
+        if (history.length > 0) {
+          var prev = history.pop();
+          step = prev.step;
+          result = null;
+        }
+        renderCal();
+        return;
+      }
       var reset = t.closest('[data-cal-reset]');
       if (reset && root.contains(reset)) {
         step = 0;
         result = null;
+        history = [];
         renderCal();
       }
     });
@@ -548,43 +669,64 @@
   /* ------------------------------------------------------------
      5b. Docs tables — fit on phones, cue horizontal scroll when needed
      ------------------------------------------------------------ */
+  function syncSingleTable(wrap) {
+    var scroller = wrap.querySelector('[data-component-item="docs-table-scroller"]');
+    var table = wrap.querySelector('table');
+    if (!scroller || !table) return;
+    var headRow = table.querySelector('thead tr') || table.querySelector('tr');
+    var cols = headRow ? headRow.children.length : 0;
+    if (!cols) return;
+    if (wrap.getAttribute('data-lab-cols') !== String(cols)) {
+      wrap.setAttribute('data-lab-cols', String(cols));
+    }
+    var overflow = scroller.scrollWidth > scroller.clientWidth + 2;
+    wrap.classList.toggle('is-overflowing', overflow);
+    var hint = wrap.querySelector('.lab-table-hint');
+    if (overflow) {
+      if (!hint) {
+        hint = document.createElement('div');
+        hint.className = 'lab-table-hint';
+        hint.dataset.labOwned = '1';
+        hint.innerHTML = '<span></span><i aria-hidden="true"></i>';
+        wrap.appendChild(hint);
+      }
+      var txt = hint.querySelector('span');
+      var msg = '左右滑动查看全部 ' + cols + ' 列';
+      if (txt && txt.textContent !== msg) txt.textContent = msg;
+      scroller.setAttribute('aria-label', '数据表格，' + msg);
+    } else {
+      if (hint && hint.parentNode) hint.parentNode.removeChild(hint);
+      scroller.removeAttribute('aria-label');
+    }
+    var end = !overflow || scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+    wrap.classList.toggle('is-at-end', end);
+
+    if (!scroller.dataset.labTableBound) {
+      scroller.dataset.labTableBound = '1';
+      scroller.addEventListener('scroll', function () {
+        var atEnd = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+        wrap.classList.toggle('is-at-end', atEnd);
+      }, { passive: true });
+    }
+
+    if ('ResizeObserver' in window && !scroller.dataset.labObserved) {
+      scroller.dataset.labObserved = '1';
+      if (!tableRO) {
+        tableRO = new ResizeObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var targetWrap = entry.target.closest('[data-component-item="docs-table"]');
+            if (targetWrap) syncSingleTable(targetWrap);
+          });
+        });
+      }
+      tableRO.observe(scroller);
+      tableRO.observe(table);
+    }
+  }
+
   function initTables() {
     var wraps = document.querySelectorAll('[data-component-item="docs-table"]');
-    wraps.forEach(function (wrap) {
-      var scroller = wrap.querySelector('[data-component-item="docs-table-scroller"]');
-      var table = wrap.querySelector('table');
-      if (!scroller || !table) return;
-      var headRow = table.querySelector('thead tr') || table.querySelector('tr');
-      var cols = headRow ? headRow.children.length : 0;
-      if (!cols) return;
-      wrap.setAttribute('data-lab-cols', String(cols));
-      var overflow = scroller.scrollWidth > scroller.clientWidth + 2;
-      wrap.classList.toggle('is-overflowing', overflow);
-      var hint = wrap.querySelector('.lab-table-hint');
-      if (overflow) {
-        if (!hint) {
-          hint = document.createElement('div');
-          hint.className = 'lab-table-hint';
-          hint.innerHTML = '<span></span><i aria-hidden="true"></i>';
-          wrap.appendChild(hint);
-        }
-        var txt = hint.querySelector('span');
-        if (txt) txt.textContent = '左右滑动查看全部 ' + cols + ' 列';
-        scroller.setAttribute('aria-label', '数据表格，可左右滑动查看全部 ' + cols + ' 列');
-      } else {
-        if (hint && hint.parentNode) hint.parentNode.removeChild(hint);
-        scroller.removeAttribute('aria-label');
-      }
-      var sync = function () {
-        var end = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
-        wrap.classList.toggle('is-at-end', end);
-      };
-      if (!scroller.dataset.labTableBound) {
-        scroller.dataset.labTableBound = '1';
-        scroller.addEventListener('scroll', sync, { passive: true });
-      }
-      sync();
-    });
+    wraps.forEach(syncSingleTable);
   }
 
   /* ------------------------------------------------------------
@@ -600,11 +742,10 @@
     var deck = landing.querySelector('[data-pt-deck]');
     if (!deck) return;
 
-    /* pointer parallax for hero art (bind once per landing) */
     var wrap = landing.querySelector('.pt-hero-wrap');
+    var art = landing.querySelector('.pt-hero-art');
     if (wrap && !wrap.dataset.ptParallax) {
       wrap.dataset.ptParallax = '1';
-      var art = wrap.querySelector('.pt-hero-art');
       var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (art && fine && !ptReduced) {
         var frame = 0;
@@ -641,9 +782,18 @@
     var countEl = book ? book.querySelector('[data-pt-count]') : null;
     var ticksEl = book ? book.querySelector('[data-pt-ticks]') : null;
     if (ticksEl && !ticksEl.children.length) {
-      for (var k = 0; k < n; k++) ticksEl.appendChild(document.createElement('i'));
+      for (var k = 0; k < n; k++) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pt-tick';
+        btn.dataset.ptJump = String(k);
+        btn.setAttribute('aria-label', '翻到第 ' + pad(k + 1, 2) + ' 页：' + (PT_NAMES[k] || ''));
+        btn.appendChild(document.createElement('i'));
+        ticksEl.appendChild(btn);
+      }
+      ticksEl.removeAttribute('aria-hidden');
     }
-    var ticks = ticksEl ? Array.prototype.slice.call(ticksEl.querySelectorAll('i')) : [];
+    var ticks = ticksEl ? Array.prototype.slice.call(ticksEl.querySelectorAll('.pt-tick')) : [];
     var prevBtn = book ? book.querySelector('[data-pt-prev]') : null;
     var nextBtn = book ? book.querySelector('[data-pt-next]') : null;
     var cur = 0;
@@ -669,6 +819,9 @@
         sheets[i].setAttribute('aria-hidden', active ? 'false' : 'true');
         if ('inert' in sheets[i]) sheets[i].inert = !active;
       }
+      var isOpen = cur > 0;
+      if (art) art.classList.toggle('is-open', isOpen);
+      if (book && book.classList) book.classList.toggle('is-open', isOpen);
       applyZ(anim || null);
       if (countEl) {
         countEl.textContent = pad(cur + 1, 2) + ' / ' + pad(n, 2) + ' · ' + (PT_NAMES[cur] || '');
@@ -676,6 +829,8 @@
       for (var t = 0; t < ticks.length; t++) {
         ticks[t].classList.toggle('is-past', t < cur);
         ticks[t].classList.toggle('is-current', t === cur);
+        if (t === cur) ticks[t].setAttribute('aria-current', 'step');
+        else ticks[t].removeAttribute('aria-current');
       }
       if (prevBtn) prevBtn.disabled = cur === 0;
       if (nextBtn) nextBtn.textContent = cur >= n - 1 ? '重读一遍' : '下一页';
@@ -716,7 +871,7 @@
       if (cur > 0) moveTo(cur - 1);
     }
 
-    /* Buttons */
+    /* Buttons & clickable ticks */
     Array.prototype.forEach.call(landing.querySelectorAll('[data-pt-next]'), function (btn) {
       btn.addEventListener('click', next);
     });
@@ -726,13 +881,24 @@
     Array.prototype.forEach.call(landing.querySelectorAll('[data-pt-restart]'), function (btn) {
       btn.addEventListener('click', reset);
     });
+    if (ticksEl) {
+      ticksEl.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!(t instanceof Element)) return;
+        var jump = t.closest('[data-pt-jump]');
+        if (!jump) return;
+        moveTo(Number(jump.dataset.ptJump));
+      });
+    }
 
-    /* Corners — drag to turn */
+    /* Corners — click or drag to turn */
     Array.prototype.forEach.call(deck.querySelectorAll('[data-pt-corner]'), function (corner) {
       var idx = sheets.indexOf(corner.closest('.pt-sheet'));
       if (idx < 0) return;
       var dragging = false;
       var startX = 0;
+      var startY = 0;
+      var moved = 0;
       var width = 1;
       var progress = 0;
       var pid = null;
@@ -740,28 +906,39 @@
       function onMove(e) {
         if (!dragging) return;
         var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        moved = Math.max(moved, Math.abs(dx), Math.abs(dy));
         progress = Math.max(0, Math.min(1, -dx / (width * 0.55)));
-        var sheet = sheets[idx];
-        sheet.style.transition = 'none';
-        sheet.style.transform = 'rotateY(' + (-118 * progress).toFixed(2) + 'deg)';
+        if (moved >= 4) {
+          var sheet = sheets[idx];
+          sheet.style.transition = 'none';
+          sheet.style.transform = 'rotateY(' + (-118 * progress).toFixed(2) + 'deg)';
+        }
       }
 
-      function endDrag() {
+      function endDrag(e) {
         if (!dragging) return;
         dragging = false;
+        var isCancel = e && e.type === 'pointercancel';
         var sheet = sheets[idx];
         corner.removeEventListener('pointermove', onMove);
         corner.removeEventListener('pointerup', endDrag);
         corner.removeEventListener('pointercancel', endDrag);
         try { corner.releasePointerCapture(pid); } catch (err) {}
         var angle = (-118 * progress).toFixed(2);
-        if (progress > 0.26 && idx === cur) {
+        var isClick = !isCancel && moved < 8;
+        if (!isCancel && idx === cur && (isClick || progress > 0.24)) {
           sheet.style.transition = '';
-          sheet.style.transform = 'rotateY(' + angle + 'deg)';
-          window.requestAnimationFrame(function () {
+          if (isClick) {
             sheet.style.transform = '';
             moveTo(idx + 1);
-          });
+          } else {
+            sheet.style.transform = 'rotateY(' + angle + 'deg)';
+            window.requestAnimationFrame(function () {
+              sheet.style.transform = '';
+              moveTo(idx + 1);
+            });
+          }
         } else {
           sheet.style.transition = '';
           sheet.style.transform = 'rotateY(' + angle + 'deg)';
@@ -771,6 +948,7 @@
           settle();
         }
         progress = 0;
+        moved = 0;
       }
 
       corner.addEventListener('pointerdown', function (e) {
@@ -779,7 +957,9 @@
         e.preventDefault();
         dragging = true;
         progress = 0;
+        moved = 0;
         startX = e.clientX;
+        startY = e.clientY;
         pid = e.pointerId;
         width = deck.clientWidth || 1;
         sheets[idx].style.zIndex = '60';
@@ -790,7 +970,7 @@
       });
     });
 
-    deck.__ptApi = { next: next, prev: prev, reset: reset, index: function () { return cur; } };
+    deck.__ptApi = { next: next, prev: prev, reset: reset, moveTo: moveTo, index: function () { return cur; } };
 
     if (!ptKeyBound) {
       ptKeyBound = true;
@@ -812,7 +992,7 @@
   }
 
   /* ------------------------------------------------------------
-     6. Boot & SPA navigation
+     6. Boot & SPA navigation resilience
      ------------------------------------------------------------ */
   function refreshTables() {
     initTables();
@@ -823,12 +1003,63 @@
   }
 
   function initLab() {
-    initLabBench();
-    initLabCal();
-    initPageDeck();
-    initTables();
-    initReveal();
-    updateEdge();
+    if (runningInit) return;
+    runningInit = true;
+    try {
+      syncRouteClass();
+      initLabBench();
+      initLabCal();
+      initPageDeck();
+      initTables();
+      initReveal();
+      updateEdge();
+    } finally {
+      runningInit = false;
+    }
+  }
+
+  function needsInit() {
+    var isHome = Boolean(document.querySelector('.pt-landing'));
+    if (document.documentElement.classList.contains('lab-is-home') !== isHome) return true;
+    if (document.querySelector('[data-pt-deck]:not([data-pt-deck="1"])')) return true;
+    if (document.querySelector('[data-lab-bench]:not([data-ready="1"])')) return true;
+    if (document.querySelector('[data-lab-cal]:not([data-ready="1"])')) return true;
+    if (document.querySelector('[data-component-item="docs-table"]:not([data-lab-cols])')) return true;
+    if (document.querySelector('.lab-reveal:not(.is-in)')) return true;
+    return false;
+  }
+
+  function startObserver() {
+    if (mo || !('MutationObserver' in window) || !document.body) return;
+    mo = new MutationObserver(function (records) {
+      if (runningInit) return;
+      var relevant = false;
+      for (var i = 0; i < records.length; i++) {
+        var rec = records[i];
+        var tgt = rec.target;
+        if (tgt instanceof Element && (
+          tgt.closest('[data-lab-bench]') ||
+          tgt.closest('[data-lab-cal]') ||
+          tgt.closest('[data-pt-deck]') ||
+          tgt.closest('.lab-edge') ||
+          tgt.dataset.labOwned === '1'
+        )) {
+          continue;
+        }
+        relevant = true;
+        break;
+      }
+      if (!relevant) return;
+      window.clearTimeout(moTimer);
+      moTimer = window.setTimeout(function () {
+        if (needsInit()) {
+          ensureFonts();
+          initLab();
+          refreshTables();
+        }
+      }, 80);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
   }
 
   function boot() {
@@ -838,7 +1069,8 @@
       document.documentElement.classList.add('lab-ready');
       initLab();
       refreshTables();
-    }, 700);
+      startObserver();
+    }, 450);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -846,8 +1078,14 @@
   window.addEventListener('resize', function () {
     updateEdge();
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(initTables, 150);
+    resizeTimer = window.setTimeout(initTables, 120);
   }, { passive: true });
+  window.addEventListener('hashchange', function () {
+    window.setTimeout(initReveal, 120);
+  });
+  window.addEventListener('popstate', function () {
+    window.setTimeout(function () { ensureFonts(); initLab(); refreshTables(); }, 90);
+  });
   window.addEventListener('mintlify:navigate', function () {
     setTimeout(function () { ensureFonts(); initLab(); refreshTables(); }, 90);
   });

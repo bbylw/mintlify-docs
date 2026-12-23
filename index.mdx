@@ -34,9 +34,7 @@ mode: "custom"
           <span className="pt-stick pt-stick--seven" data-pt-stick><span className="pt-stick-in"><b className="pt-stick-big">7</b><small>FRAMEWORKS</small></span></span>
           <span className="pt-stick pt-stick--ms" data-pt-stick><span className="pt-stick-in"><small>180ms</small><span className="pt-bars"><i></i><i></i><i></i></span></span></span>
           <span className="pt-stick pt-stick--season" data-pt-stick><span className="pt-stick-in"><b className="pt-stick-seal">翻</b><small>手感</small></span></span>
-          <span className="pt-stick pt-stick--fold" data-pt-stick><span className="pt-stick-in"><svg viewBox="0 0 40 40" width="34" height="34" fill="none"><path d="M9 5.5h15.5L32 13v21.5H9z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"/><path d="M24.5 5.5V13H32" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"/><path d="M15 21.5h11M15 27h7" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></svg></span></span>
-          <span className="pt-stick pt-stick--cursor" data-pt-stick><span className="pt-stick-in"><svg viewBox="0 0 40 40" width="30" height="30"><path d="M11 5.5v26.2l6.9-6.3 4.6 10.2 4.6-2.1-4.6-10 7.1-.9z" fill="currentColor"/></svg></span></span>
-          <span className="pt-stick pt-stick--route" data-pt-stick><span className="pt-stick-in"><b className="pt-stick-letter">B</b><small>SOFT ROUTE</small></span></span>
+          <span className="pt-stick pt-stick--fold" data-pt-stick><span className="pt-stick-in"><svg viewBox="0 0 40 40" width="30" height="30" fill="none"><path d="M9 5.5h15.5L32 13v21.5H9z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"/><path d="M24.5 5.5V13H32" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"/><path d="M15 21.5h11M15 27h7" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></svg></span></span>
         </div>
 
         <div className="pt-book">
@@ -184,7 +182,7 @@ mode: "custom"
       </div>
 
       <div className="pt-cards">
-        <a className="pt-card pt-card--featured" href="/frameworks/cloudflare-nimbus">
+        <a className="pt-card pt-card--featured" data-sig="vt" href="/frameworks/cloudflare-nimbus">
           <div className="pt-card-top"><span className="pt-card-no">01</span><span className="pt-card-mech">VIEW TRANSITIONS</span></div>
           <div className="pt-card-body">
             <span className="pt-card-tile" aria-hidden="true">N</span>
@@ -199,7 +197,7 @@ mode: "custom"
           </div>
         </a>
 
-        <a className="pt-card" href="/frameworks/fumadocs">
+        <a className="pt-card" data-sig="spa" href="/frameworks/fumadocs">
           <div className="pt-card-top"><span className="pt-card-no">02</span><span className="pt-card-mech">SPA SOFT ROUTE</span></div>
           <div className="pt-card-body">
             <span className="pt-card-tile" aria-hidden="true">F</span>
@@ -214,7 +212,7 @@ mode: "custom"
           </div>
         </a>
 
-        <a className="pt-card" href="/frameworks/blume">
+        <a className="pt-card" data-sig="mpa" href="/frameworks/blume">
           <div className="pt-card-top"><span className="pt-card-no">03</span><span className="pt-card-mech">STATIC MPA</span></div>
           <div className="pt-card-body">
             <span className="pt-card-tile" aria-hidden="true">B</span>
@@ -229,7 +227,7 @@ mode: "custom"
           </div>
         </a>
 
-        <a className="pt-card" href="/frameworks/astro-starlight">
+        <a className="pt-card" data-sig="mpa-vt" href="/frameworks/astro-starlight">
           <div className="pt-card-top"><span className="pt-card-no">04</span><span className="pt-card-mech">MPA + OPTIONAL VT</span></div>
           <div className="pt-card-body">
             <span className="pt-card-tile" aria-hidden="true">S</span>
@@ -244,7 +242,7 @@ mode: "custom"
           </div>
         </a>
 
-        <a className="pt-card" href="/frameworks/vitepress">
+        <a className="pt-card" data-sig="spa" href="/frameworks/vitepress">
           <div className="pt-card-top"><span className="pt-card-no">05</span><span className="pt-card-mech">SPA SOFT ROUTE</span></div>
           <div className="pt-card-body">
             <span className="pt-card-tile" aria-hidden="true">V</span>
@@ -259,7 +257,7 @@ mode: "custom"
           </div>
         </a>
 
-        <a className="pt-card" href="/frameworks/docusaurus">
+        <a className="pt-card" data-sig="spa" href="/frameworks/docusaurus">
           <div className="pt-card-top"><span className="pt-card-no">06</span><span className="pt-card-mech">SPA SOFT ROUTE</span></div>
           <div className="pt-card-body">
             <span className="pt-card-tile" aria-hidden="true">D</span>
@@ -274,7 +272,7 @@ mode: "custom"
           </div>
         </a>
 
-        <a className="pt-card" href="/frameworks/mintlify">
+        <a className="pt-card" data-sig="hosted" href="/frameworks/mintlify">
           <div className="pt-card-top"><span className="pt-card-no">07</span><span className="pt-card-mech">HOSTED</span></div>
           <div className="pt-card-body">
             <span className="pt-card-tile" aria-hidden="true">M</span>
@@ -345,7 +343,7 @@ mode: "custom"
     <div className="pt-colophon">
       <div><b>换页手感实验室 · The Page-Turn Lab</b>{"一份关于现代文档框架的选型实验：7 款框架 × 3 种换页机制 × 6 项核心读数。内容依据《现代文档框架深度对比与选型指南》，动态与版本核对截至 2026-12-23。"}</div>
       <div><b>字体</b>{"标题 Noto Serif SC · 拉丁斜体 Instrument Serif"}<br />{"正文 Noto Sans SC · 数据 JetBrains Mono"}</div>
-      <div><b>版式</b>{"暖纸 #F4EFE4 / 墨黑 #161310 / 朱砂 #B8402A"}<br />{"暗色「墨夜」#12110F · 细线栅格与刻度尺"}</div>
+      <div><b>版式</b>{"暖纸 #F4EFE4 / 墨黑 #161310 / 朱砂 #B8402A"}<br />{"暗色「墨夜」#12110F · 细线分割与刻度尺"}</div>
       <div><b>链接</b><a href="https://github.com/bbylw/mintlify-docs">GitHub</a></div>
     </div>
   </div>
