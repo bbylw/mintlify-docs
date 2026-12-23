@@ -20,6 +20,12 @@ mode: "custom"
           <span className="pt-h1-line">不是服务器给的。</span>
         </h1>
         <p className="pt-hero-dek">七款现代文档框架 · 三种换页机制 · 六项可查读数</p>
+        <div className="pt-hero-index" role="navigation" aria-label="页内目录">
+          <a href="#bench"><b>01</b><span>试验台</span><em>A / B / C 三台样本机</em></a>
+          <a href="#specimens"><b>02</b><span>样本索引</span><em>七份样本档案</em></a>
+          <a href="#readings"><b>03</b><span>读数</span><em>五组可查数字</em></a>
+          <a href="#calibrate"><b>04</b><span>选型校准</span><em>三个问题</em></a>
+        </div>
       </div>
 
       <div className="pt-hero-art">
@@ -117,7 +123,10 @@ mode: "custom"
           </div>
 
           <div className="pt-deck-ctrl">
-            <span className="pt-deck-count" data-pt-count aria-live="polite">01 / 05 · 封面</span>
+            <div className="pt-deck-lead">
+              <span className="pt-deck-count" data-pt-count aria-live="polite">01 / 05 · 封面</span>
+              <span className="pt-deck-ticks" data-pt-ticks aria-hidden="true"></span>
+            </div>
             <div className="pt-deck-btns">
               <button type="button" className="pt-ctrl" data-pt-prev disabled>上一页</button>
               <button type="button" className="pt-ctrl pt-ctrl--solid" data-pt-next>下一页</button>
@@ -186,7 +195,7 @@ mode: "custom"
           </div>
           <div className="pt-card-bottom">
             <div className="pt-card-sig"><i></i><span>View Transitions · 淡入上浮 180ms / 4px</span></div>
-            <div className="pt-card-meta"><span>Astro（开源）· MIT · Pre-1.0</span><span>0.21.x · 2026·12</span></div>
+            <div className="pt-card-meta"><span>Astro（开源）· MIT · Pre-1.0</span><span>0.21.1 · 2026·12</span></div>
           </div>
         </a>
 

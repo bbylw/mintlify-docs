@@ -639,6 +639,11 @@
     if (!n) return;
     var book = deck.parentNode;
     var countEl = book ? book.querySelector('[data-pt-count]') : null;
+    var ticksEl = book ? book.querySelector('[data-pt-ticks]') : null;
+    if (ticksEl && !ticksEl.children.length) {
+      for (var k = 0; k < n; k++) ticksEl.appendChild(document.createElement('i'));
+    }
+    var ticks = ticksEl ? Array.prototype.slice.call(ticksEl.querySelectorAll('i')) : [];
     var prevBtn = book ? book.querySelector('[data-pt-prev]') : null;
     var nextBtn = book ? book.querySelector('[data-pt-next]') : null;
     var cur = 0;
@@ -667,6 +672,10 @@
       applyZ(anim || null);
       if (countEl) {
         countEl.textContent = pad(cur + 1, 2) + ' / ' + pad(n, 2) + ' · ' + (PT_NAMES[cur] || '');
+      }
+      for (var t = 0; t < ticks.length; t++) {
+        ticks[t].classList.toggle('is-past', t < cur);
+        ticks[t].classList.toggle('is-current', t === cur);
       }
       if (prevBtn) prevBtn.disabled = cur === 0;
       if (nextBtn) nextBtn.textContent = cur >= n - 1 ? '重读一遍' : '下一页';
