@@ -21,10 +21,19 @@
 - Custom containers use `className` and must be `<div>`; `<aside>` and `<footer>` are stripped by the Mintlify MDX pipeline.
 - Any element containing raw text should keep that text on one line. Multi-line raw text inside HTML/JSX tags gets wrapped in an extra `<p>` by MDX, producing invalid nesting and a React hydration error (#418).
 - The landing page keeps static containers (`data-lab-bench`, `data-lab-cal`); `custom.js` renders and drives the bench and calibration in plain JavaScript. Do not import `react` or React hooks in MDX or local components: Mintlify's strict build rejects non-local imports (`mint validate`).
-- Landing-page styling is namespaced under `.lab-*` in `style.css`; article refinements target `[data-layout-item="article"]` and related theme hooks.
+- Landing-page styling uses `.pt-*` (hero, specimen book, cards, readings, closing) alongside `.lab-*` (bench, calibration, scroll needle, reveal, and docs blocks) in `style.css`; article refinements target `[data-layout-item="article"]` and related theme hooks.
+
+## Sequoia v2 theme hooks overridden in `style.css`
+
+When upgrading Mintlify or Sequoia v2, re-check these selectors for layout or contrast regressions:
+
+- Layout & chrome: `[data-layout-item="header"]`, `logo`, `search-entry`, `navbar-primary`, `theme-toggle`, `tabs`, `tabs-item`, `sidebar-anchor`, `sidebar-group-trigger`, `sidebar-item`, `table-of-contents`, `table-of-contents-item`, `footer`, `footer-social`, `powered-by`
+- Article & header: `[data-layout-item="article"]`, `eyebrow`, `page-header`, `page-title`, `page-description`, `page-actions`, `pagination`
+- Components: `[data-component-item="button"]`, `button-group`, `card`, `card-title`, `docs-table`, `docs-table-scroller`, `heading-anchor`, `kbd`, `link-end-icon`
 
 ## Checks before shipping
 
+- Run `node scripts/check-repo.mjs` (validates writing/MDX rules, internal links, and cross-file version consistency) and `mint validate`.
 - Run `mint dev` and load `/`, `/guide/overview`, `/guide/comparison`, `/guide/rendering`, `/guide/recommendation` and all seven `/frameworks/*` pages.
 - Check the browser console for hydration or runtime errors.
 - Verify the bench interactions: sample A resets sidebar + scroll, samples B and C preserve state, "同时翻页" advances all three, "全部复位" restores initial state.

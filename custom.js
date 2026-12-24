@@ -56,7 +56,7 @@
      ------------------------------------------------------------ */
   var io = null;
   function initReveal() {
-    var els = document.querySelectorAll('.lab-reveal:not(.is-in)');
+    var els = document.querySelectorAll('.lab-reveal:not(.is-in):not([data-lab-observed="1"])');
     if (!els.length) return;
     var cutoff = (window.innerHeight || 900) * 1.15;
     if (!('IntersectionObserver' in window)) {
@@ -77,8 +77,10 @@
       var r = el.getBoundingClientRect();
       if (r.top < cutoff) {
         el.classList.add('is-in');
+        el.dataset.labObserved = '1';
         io.unobserve(el);
       } else {
+        el.dataset.labObserved = '1';
         io.observe(el);
       }
     });
@@ -453,7 +455,7 @@
       name: 'Cloudflare Nimbus',
       sig: 'View Transitions · 淡入上浮 180ms / 4px',
       quote: '追求 Astro 生态、AI 原生、单项目落地页与未来潜力——愿意尝鲜、常用 AI 改代码。',
-      note: '记得锁版本：Pre-1.0 的破坏性更新说不上温柔，Node.js 要求 22.23.4+。',
+      note: '记得锁版本：Pre-1.0 可能有破坏性更新；要求 Node.js 22.23.4+，新 Cloudflare 站点流程（cf CLI）要求 Node 24.22.0+（24.x）。',
       href: '/frameworks/cloudflare-nimbus'
     },
     fumadocs: {
@@ -734,7 +736,36 @@
      ------------------------------------------------------------ */
   var PT_NAMES = ['封面', '整页重载', '软路由', '视图过渡', '卷尾'];
   var ptKeyBound = false;
-  var ptReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ptMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var ptReduced = Boolean(ptMotionMQ && ptMotionMQ.matches);
+  var ptMotionBound = false;
+
+  if (ptMotionMQ && !ptMotionBound) {
+    ptMotionBound = true;
+    var onPtMotionChange = function (e) {
+      ptReduced = Boolean(e.matches);
+      if (ptReduced) {
+        var activeArt = document.querySelector('.pt-landing .pt-hero-art');
+        if (activeArt) {
+          activeArt.style.setProperty('--pt-mx', '0');
+          activeArt.style.setProperty('--pt-my', '0');
+        }
+      }
+    };
+    if (ptMotionMQ.addEventListener) ptMotionMQ.addEventListener('change', onPtMotionChange);
+    else if (ptMotionMQ.addListener) ptMotionMQ.addListener(onPtMotionChange);
+  }
+
+  function setNextButtonLabel(btn, atEnd) {
+    if (!btn) return;
+    if (btn.lastChild && btn.lastChild.nodeType === 3) {
+      if (!btn.dataset.ptDefaultLabel) btn.dataset.ptDefaultLabel = btn.lastChild.nodeValue;
+      btn.lastChild.nodeValue = atEnd ? '重读一遍' : btn.dataset.ptDefaultLabel;
+      return;
+    }
+    if (!btn.dataset.ptDefaultLabel) btn.dataset.ptDefaultLabel = btn.textContent;
+    btn.textContent = atEnd ? '重读一遍' : btn.dataset.ptDefaultLabel;
+  }
 
   function initPageDeck() {
     var landing = document.querySelector('.pt-landing');
@@ -747,12 +778,17 @@
     if (wrap && !wrap.dataset.ptParallax) {
       wrap.dataset.ptParallax = '1';
       var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      if (art && fine && !ptReduced) {
+      if (art && fine) {
         var frame = 0;
         var lastEvt = null;
+        var resetParallax = function () {
+          lastEvt = null;
+          art.style.setProperty('--pt-mx', '0');
+          art.style.setProperty('--pt-my', '0');
+        };
         var applyParallax = function () {
           frame = 0;
-          if (!lastEvt) return;
+          if (!lastEvt || ptReduced) return;
           var r = art.getBoundingClientRect();
           if (!r.width || !r.height) return;
           var mx = Math.max(-1, Math.min(1, ((lastEvt.clientX - r.left) / r.width - 0.5) * 2));
@@ -761,14 +797,11 @@
           art.style.setProperty('--pt-my', my.toFixed(3));
         };
         wrap.addEventListener('pointermove', function (e) {
+          if (ptReduced) return;
           lastEvt = e;
           if (!frame) frame = window.requestAnimationFrame(applyParallax);
         }, { passive: true });
-        wrap.addEventListener('pointerleave', function () {
-          lastEvt = null;
-          art.style.setProperty('--pt-mx', '0');
-          art.style.setProperty('--pt-my', '0');
-        }, { passive: true });
+        wrap.addEventListener('pointerleave', resetParallax, { passive: true });
       }
     }
 
@@ -795,7 +828,7 @@
     }
     var ticks = ticksEl ? Array.prototype.slice.call(ticksEl.querySelectorAll('.pt-tick')) : [];
     var prevBtn = book ? book.querySelector('[data-pt-prev]') : null;
-    var nextBtn = book ? book.querySelector('[data-pt-next]') : null;
+    var nextBtns = Array.prototype.slice.call(landing.querySelectorAll('[data-pt-next]'));
     var cur = 0;
     var zTimer = 0;
 
@@ -833,7 +866,10 @@
         else ticks[t].removeAttribute('aria-current');
       }
       if (prevBtn) prevBtn.disabled = cur === 0;
-      if (nextBtn) nextBtn.textContent = cur >= n - 1 ? '重读一遍' : '下一页';
+      var atEnd = cur >= n - 1;
+      for (var nb = 0; nb < nextBtns.length; nb++) {
+        setNextButtonLabel(nextBtns[nb], atEnd);
+      }
     }
 
     function settle() {
@@ -994,12 +1030,20 @@
   /* ------------------------------------------------------------
      6. Boot & SPA navigation resilience
      ------------------------------------------------------------ */
+  var tableRefreshTimer = null;
+  var fontsTablePending = false;
   function refreshTables() {
     initTables();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { initTables(); });
+    if (!document.querySelector('[data-component-item="docs-table"]')) return;
+    if (document.fonts && document.fonts.ready && document.fonts.status !== 'loaded' && !fontsTablePending) {
+      fontsTablePending = true;
+      document.fonts.ready.then(function () {
+        fontsTablePending = false;
+        initTables();
+      });
     }
-    window.setTimeout(initTables, 420);
+    window.clearTimeout(tableRefreshTimer);
+    tableRefreshTimer = window.setTimeout(initTables, 420);
   }
 
   function initLab() {
@@ -1025,7 +1069,7 @@
     if (document.querySelector('[data-lab-bench]:not([data-ready="1"])')) return true;
     if (document.querySelector('[data-lab-cal]:not([data-ready="1"])')) return true;
     if (document.querySelector('[data-component-item="docs-table"]:not([data-lab-cols])')) return true;
-    if (document.querySelector('.lab-reveal:not(.is-in)')) return true;
+    if (document.querySelector('.lab-reveal:not(.is-in):not([data-lab-observed="1"])')) return true;
     return false;
   }
 
@@ -1053,24 +1097,65 @@
       window.clearTimeout(moTimer);
       moTimer = window.setTimeout(function () {
         if (needsInit()) {
+          var hasNewTable = Boolean(document.querySelector('[data-component-item="docs-table"]:not([data-lab-cols])'));
           ensureFonts();
           initLab();
-          refreshTables();
+          if (hasNewTable) refreshTables();
         }
       }, 80);
     });
     mo.observe(document.body, { childList: true, subtree: true });
   }
 
+  function hasReactMount() {
+    var targets = document.querySelectorAll('[data-lab-bench], [data-lab-cal], [data-pt-deck], [data-layout-item="article"]');
+    if (!targets.length) {
+      targets = document.querySelectorAll('main, #__next, #root');
+    }
+    for (var i = 0; i < targets.length; i++) {
+      var keys = Object.keys(targets[i]);
+      for (var j = 0; j < keys.length; j++) {
+        if (
+          keys[j].indexOf('__reactFiber$') === 0 ||
+          keys[j].indexOf('__reactProps$') === 0 ||
+          keys[j].indexOf('__reactContainer$') === 0
+        ) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   function boot() {
     ensureFonts();
-    // Defer DOM writes until after hydration so React sees the same tree.
-    setTimeout(function () {
+    var booted = false;
+    var deadline = Date.now() + 450;
+    function finishBoot() {
+      if (booted) return;
+      booted = true;
       document.documentElement.classList.add('lab-ready');
       initLab();
       refreshTables();
       startObserver();
-    }, 450);
+    }
+    // Defer DOM writes until after React hydration, capped at 450ms.
+    function waitForHydration() {
+      if (booted) return;
+      if (hasReactMount() || Date.now() >= deadline) {
+        if (window.requestAnimationFrame) {
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(finishBoot);
+          });
+          window.setTimeout(finishBoot, 64);
+        } else {
+          finishBoot();
+        }
+        return;
+      }
+      window.setTimeout(waitForHydration, 40);
+    }
+    waitForHydration();
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });

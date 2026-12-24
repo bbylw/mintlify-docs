@@ -166,10 +166,6 @@ html {
   font-family: var(--lab-latin);
 }
 
-.lab-serif {
-  font-family: var(--lab-serif);
-}
-
 /* Shared button primitive (used inside bench & calibration slip) */
 .lab-btn {
   display: inline-flex;
